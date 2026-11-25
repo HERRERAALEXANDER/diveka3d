@@ -1,6 +1,7 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { env } from "@/lib/env";
+import { fetchConReintento } from "./reintentar";
 
 let client: SupabaseClient | null = null;
 
@@ -11,6 +12,7 @@ export function supabaseAdmin(): SupabaseClient {
   }
   client ??= createClient(env.supabaseUrl, env.supabaseSecretKey, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: fetchConReintento },
   });
   return client;
 }

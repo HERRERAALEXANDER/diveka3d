@@ -31,3 +31,9 @@
 - El límite de intentos es por servidor; en Vercel con varias instancias es una protección razonable, no absoluta (Supabase Auth tiene su propio límite).
 
 Herramientas para repetir la revisión: `node scripts/revisar-enlaces.mjs`, `npm run secrets:scan`, `npm audit --omit=dev`, `npx vitest run`.
+
+## Revisión del 25-11-2026 (ataques contra una copia local y lectura anónima de Supabase)
+- Corregido: freno de contraseñas burlable falsificando la IP (ahora `x-nf-client-connection-ip`), cookie de sesión ilegible para la página (`httpOnly`, `secure`), CSP `script-src` en producción, aviso de Telegram que se perdía con muchos símbolos, fechas inexistentes, límite de descargas del PDF, errores de red que borraban la proforma escrita.
+- Retirado: datos de ejemplo, copia de clientes en `contacts` (ya no se escribe; quedan las filas antiguas), foto de portada.
+- Supabase como visitante anónimo: 14 tablas privadas rechazadas, 0 productos ocultos visibles, fotos privadas inaccesibles, registro de cuentas cerrado, 1 sola cuenta (administrador).
+- Límites conocidos: los frenos son por instancia del servidor; el ingreso no pide segundo factor; una dirección mal escrita como `/trabajos/%E0%A4%A` da error 500 sin afectar a la web.

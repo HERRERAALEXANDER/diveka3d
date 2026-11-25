@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductStatusBadge, SampleBadge } from "@/components/admin/Badges";
+import { ProductStatusBadge } from "@/components/admin/Badges";
 import { DeleteForm } from "@/components/admin/DeleteForm";
 import { ImageManager } from "@/components/admin/ImageManager";
 import { ProductForm } from "@/components/admin/ProductForm";
@@ -27,7 +27,6 @@ export default async function EditProduct({ params, searchParams }: { params: Pr
           <h1 className="font-display text-3xl">{product.name}</h1>
           <div className="flex items-center gap-2">
             <ProductStatusBadge s={product.status} />
-            {product.is_sample && <SampleBadge />}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">

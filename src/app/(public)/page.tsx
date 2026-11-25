@@ -1,6 +1,6 @@
 /**
  * PORTADA PÚBLICA DE DIVEKA — carbono y oro:
- *  1. Portada: eslogan, presentación, botones "Personaliza tu idea" y "Ver catálogo", impresora interactiva (o foto o video real).
+ *  1. Portada: eslogan, presentación, botones "Personaliza tu idea" y "Ver catálogo", impresora interactiva (o el video real, si hay).
  *  2. Franja de confianza: cómo trabajamos (sin promesas inventadas).
  *  3. Categorías, dibujadas como piezas impresas por capas.
  *  4. Productos disponibles: lo que DIVEKA vende.
@@ -44,9 +44,8 @@ export default async function HomePage() {
     listPublishedProducts({ limit: 6 }),
     listPublishedProducts({}),
   ]);
-  const heroImg = works[0]?.cover ?? null;
-  // La portada ya usa el primero: la escena prefiere otro trabajo con foto.
-  const escena = works.slice(1).find((w) => w.cover) ?? works.find((w) => w.cover);
+  // Llena la pantalla: solo con una foto horizontal, porque una vertical saldría recortada.
+  const escena = works.find((w) => w.cover && w.cover.width >= w.cover.height * 1.25);
   const videoUrl = publicUrl(settings.hero_video_path);
   const wa = whatsappLink(settings.whatsapp_number, GENERAL_WHATSAPP_MESSAGE);
   const shipping = settings.shipping_confirmed && settings.shipping_note ? settings.shipping_note : null;
@@ -110,9 +109,9 @@ export default async function HomePage() {
           </div>
 
           <div className="mx-auto w-full max-w-[38rem]" data-fondo="140" data-escala="0.9">
-            {!videoUrl && !heroImg ? <Protegido nombre="impresora 3D" respaldo={<PrintScene />}><PrinterStage /></Protegido> : <div className="relative">
+            {!videoUrl ? <Protegido nombre="impresora 3D" respaldo={<PrintScene />}><PrinterStage /></Protegido> : <div className="relative">
               <div className="imprimir relative aspect-[4/3] overflow-hidden rounded-t-2xl bg-surface-2 sm:aspect-[5/4] lg:aspect-[4/5]">
-                <HeroMedia videoUrl={videoUrl} posterUrl={heroImg?.url_lg ?? null} posterSmUrl={heroImg?.url_sm ?? null} alt={videoUrl ? "Video del trabajo de DIVEKA" : heroImg?.alt || "Trabajo de DIVEKA"} />
+                <HeroMedia videoUrl={videoUrl} alt="Video del trabajo de DIVEKA" />
               </div>
               <span className="base-impresion" aria-hidden />
             </div>}

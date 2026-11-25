@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { totales } from "./cotizacion";
 import {
   AVAILABILITY,
   CONTACT_CHANNELS,
@@ -69,13 +70,15 @@ const money = (label: string) =>
       return Math.round(n * 100) / 100;
     });
 
+const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && new Date(`${v}T00:00:00Z`).toJSON()?.slice(0, 10) === v;
+
 const optionalDate = (label: string) =>
   z
     .string()
     .trim()
     .optional()
     .transform((v) => (v ? v : null))
-    .refine((v) => v === null || /^\d{4}-\d{2}-\d{2}$/.test(v), `${label}: fecha no válida.`);
+    .refine((v) => v === null || isDate(v), `${label}: fecha no válida.`);
 
 const uuidOrNull = z
   .string()
@@ -229,6 +232,69 @@ export const orderStatusSchema = z.object({
   status: z.enum(ORDER_STATUSES),
   note: optionalText(300, "Comentario del cambio"),
 });
+
+// ---------------- Cotización en PDF ----------------
+const amount = (label: string) => money(label).transform((v) => v ?? 0);
+
+export const documentInputSchema = z
+  .object({
+    customer_name: z.string().trim().min(2, "Escribe el nombre del cliente.").max(80, "El nombre es demasiado largo."),
+    customer_phone: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v, ctx) => {
+        if (!v) return null;
+        const p = normalizePhone(v);
+        if (!p) ctx.addIssue({ code: "custom", message: "Número no válido. Ejemplo: 0991234567" });
+        return p;
+      }),
+    customer_email: z
+      .string()
+      .trim()
+      .optional()
+      .transform((v) => (v ? v.toLowerCase() : null))
+      .refine((v) => v === null || z.email().safeParse(v).success, "Correo no válido."),
+    items: z
+      .string("Agrega al menos un producto.")
+      .transform((v, ctx) => {
+        try {
+          return JSON.parse(v) as unknown;
+        } catch {
+          ctx.addIssue({ code: "custom", message: "No se pudieron leer los productos." });
+          return z.NEVER;
+        }
+      })
+      .pipe(
+        z
+          .array(
+            z.object({
+              description: z.string().trim().min(2, "Cada producto necesita una descripción.").max(400, "Cada descripción admite máximo 400 caracteres."),
+              quantity: z.coerce.number("Revisa las cantidades.").int("La cantidad debe ser un número entero.").min(1, "La cantidad mínima es 1.").max(10000, "La cantidad máxima es 10000."),
+              unit_price: amount("Precio unitario"),
+            }),
+            "No se pudieron leer los productos.",
+          )
+          .min(1, "Agrega al menos un producto.")
+          .max(20, "Máximo 20 productos por cotización."),
+      ),
+    discount: amount("Descuento"),
+    shipping: amount("Envío"),
+    deposit: amount("Anticipo"),
+    delivery_date: optionalDate("Fecha de entrega"),
+    delivery: optionalText(300, "Entrega"),
+    payment_terms: optionalText(600, "Forma de pago"),
+    valid_until: z.string().trim().refine(isDate, "Indica hasta cuándo es válida."),
+    notes: optionalText(1000, "Observaciones"),
+    conditions: z.string().trim().min(10, "Escribe las condiciones.").max(3000, "Condiciones: máximo 3000 caracteres."),
+  })
+  .superRefine((d, ctx) => {
+    const { subtotal, total, saldo } = totales(d);
+    if (d.discount > subtotal) ctx.addIssue({ code: "custom", path: ["discount"], message: "El descuento no puede superar el subtotal." });
+    else if (total > 100000) ctx.addIssue({ code: "custom", path: ["items"], message: "El total no puede superar $100000." });
+    else if (saldo < 0) ctx.addIssue({ code: "custom", path: ["deposit"], message: "El anticipo no puede superar el total." });
+  });
+export type DocumentInput = z.output<typeof documentInputSchema>;
 
 // ---------------- Configuración del negocio ----------------
 const optionalUrl = (label: string, host?: RegExp) =>

@@ -5,37 +5,12 @@ import type { QuoteInput } from "@/lib/domain/validation";
 import { getFiles } from "@/lib/files";
 import { ImageError, processImage } from "@/lib/images";
 import { getStore, UniqueViolationError } from "@/lib/store";
-import { logActivity, newId, nowISO, UserError } from "./common";
+import { logActivity, newId, nowISO, removeTraces, UserError } from "./common";
 import { type ConsentEvidence, recordConsents } from "./consents";
 import { createOrderRecord } from "./orders";
 
 export const MAX_QUOTE_FILES = 5;
 export const MAX_QUOTE_FILE_BYTES = 8 * 1024 * 1024;
-
-async function upsertContact(input: QuoteInput) {
-  const store = getStore();
-  const now = nowISO();
-  const existing = await store.findOne("contacts", { phone: input.phone });
-  if (existing) {
-    return store.update("contacts", existing.id, {
-      name: input.name,
-      email: input.email ?? existing.email,
-      instagram: input.instagram ?? existing.instagram,
-      preferred_channel: input.preferred_channel,
-      updated_at: now,
-    });
-  }
-  return store.insert("contacts", {
-    id: newId(),
-    name: input.name,
-    phone: input.phone,
-    email: input.email,
-    instagram: input.instagram,
-    preferred_channel: input.preferred_channel,
-    created_at: now,
-    updated_at: now,
-  });
-}
 
 /** Revisa las fotos ANTES de guardar nada, para no dejar cotizaciones a medias. */
 export async function prepareAttachments(files: File[]) {
@@ -45,7 +20,7 @@ export async function prepareAttachments(files: File[]) {
   for (const f of valid) {
     try {
       const img = await processImage(Buffer.from(await f.arrayBuffer()), { maxBytes: MAX_QUOTE_FILE_BYTES, lg: 2000, sm: 400 });
-      out.push({ name: f.name.slice(0, 120), ...img });
+      out.push({ name: f.name.slice(0, 120).toWellFormed(), ...img });
     } catch (e) {
       if (e instanceof ImageError) throw new UserError(`"${f.name.slice(0, 60)}": ${e.message}`, "photos");
       throw e;
@@ -63,7 +38,6 @@ export async function createQuote(input: QuoteInput, files: File[], evidence: Co
     const p = await store.get("products", productId);
     if (!p || p.status !== "publicado") productId = null;
   }
-  const contact = await upsertContact(input);
   const now = nowISO();
   const { accept_terms: _t, accept_privacy: _p, ...data } = input;
   let quote: Quote | null = null;
@@ -72,7 +46,7 @@ export async function createQuote(input: QuoteInput, files: File[], evidence: Co
       quote = await store.insert("quotes", {
         id: newId(),
         code: `COT-${randomCode(6)}`,
-        contact_id: contact.id,
+        contact_id: null,
         ...data,
         product_id: productId,
         consent_at: now,
@@ -212,6 +186,21 @@ export async function convertQuoteToOrder(quoteId: string, actor: string): Promi
     await updateQuote(quoteId, { status: "aceptada", quoted_amount: quote.quoted_amount, internal_notes: quote.internal_notes, note: `Pedido ${order.number} creado` }, actor);
   }
   return { order, created: true };
+}
+
+/** Elimina la cotización con sus fotos, PDF e historial. La constancia de aceptación se conserva: no lleva nombre ni teléfono. */
+export async function deleteQuote(id: string, actor: string) {
+  const store = getStore();
+  const quote = await store.get("quotes", id);
+  if (!quote) throw new UserError("La cotización ya no existe.");
+  const order = await store.findOne("orders", { quote_id: id });
+  if (order) throw new UserError(`Primero elimina el pedido ${order.number}, que viene de esta cotización.`);
+  const attachments = await store.list("quote_attachments", { where: { quote_id: id } });
+  await getFiles().remove("private-uploads", attachments.map((a) => a.path));
+  for (const a of attachments) await store.remove("quote_attachments", a.id);
+  await removeTraces("quote", id);
+  await store.remove("quotes", id);
+  await logActivity(actor, "cotizacion.eliminar", "system", null, `Eliminó la cotización ${quote.code}`);
 }
 
 /** Archivo privado de una cotización (solo se entrega tras verificar al administrador). */

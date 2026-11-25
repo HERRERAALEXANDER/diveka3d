@@ -7,7 +7,6 @@ import { categoryInputSchema, fieldErrors, formToObject, settingsInputSchema } f
 import { ImageError } from "@/lib/images";
 import { deleteCategory, saveCategory } from "@/lib/services/catalog";
 import { logActivity, UserError } from "@/lib/services/common";
-import { loadSamples, removeSamples } from "@/lib/services/samples";
 import { getFiles, signedUploadUrl } from "@/lib/files";
 import { isHeroVideoKey, looksLikeVideo, newHeroVideoKey, removeHeroVideo, setHeroVideo, setLogo, updateSettings } from "@/lib/services/settings";
 
@@ -65,23 +64,6 @@ export async function deleteCategoryAction(fd: FormData) {
   const id = fd.get("id");
   if (typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id)) await deleteCategory(id, admin.email);
   revalidatePath("/admin/configuracion");
-}
-
-export async function samplesAction(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  const admin = await requireAdmin();
-  try {
-    if (fd.get("op") === "load") {
-      await loadSamples(admin.email);
-      revalidatePath("/", "layout");
-      return { ok: true, message: "Datos de ejemplo cargados. Mira la web pública." };
-    }
-    const { hidden } = await removeSamples(admin.email);
-    revalidatePath("/", "layout");
-    return { ok: true, message: hidden ? `Ejemplos borrados (${hidden} ocultado(s) porque tienen cotizaciones de prueba).` : "Datos de ejemplo borrados." };
-  } catch (e) {
-    if (e instanceof UserError) return { message: e.message };
-    throw e;
-  }
 }
 
 export async function logout() {

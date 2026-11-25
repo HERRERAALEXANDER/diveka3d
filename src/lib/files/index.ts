@@ -80,7 +80,12 @@ class SupabaseFiles implements FileStore {
     return { data: Buffer.from(await data.arrayBuffer()), contentType: data.type || "application/octet-stream" };
   }
   async remove(bucket: Bucket, keys: string[]) {
-    if (keys.length) await supabaseAdmin().storage.from(bucket).remove(keys.map(safeKey));
+    if (!keys.length) return;
+    const { error } = await supabaseAdmin().storage.from(bucket).remove(keys.map(safeKey));
+    if (error) {
+      console.error("[storage] remove", error.message);
+      throw new Error("No se pudo borrar el archivo");
+    }
   }
 }
 

@@ -45,6 +45,17 @@ export const CONTACT_CHANNEL_LABEL: Record<ContactChannel, string> = {
   correo: "Correo electrónico",
 };
 
+/** Listas de la cotización en PDF. Para otro caso, el panel deja escribir. */
+export const PAYMENT_OPTIONS = [
+  "TRANSFERENCIA BANCARIA",
+  "DEPÓSITO BANCARIO",
+  "EFECTIVO",
+  "EFECTIVO AL RECOGER",
+  "ANTICIPO POR TRANSFERENCIA Y SALDO AL RECOGER",
+  "ANTICIPO Y SALDO POR TRANSFERENCIA",
+];
+export const DELIVERY_OPTIONS = ["RETIRO EN QUITO, COORDINADO POR WHATSAPP", "ENTREGA EN QUITO", "ENVÍO A OTRA CIUDAD DEL ECUADOR"];
+
 /** Etapas "en fabricación" para el resumen del panel. */
 export const ORDER_IN_PRODUCTION: OrderStatus[] = ["en_preparacion", "en_impresion", "en_acabado"];
 export const ORDER_PENDING: OrderStatus[] = ["pendiente_confirmar", "confirmado"];

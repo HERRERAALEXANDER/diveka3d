@@ -68,7 +68,7 @@ describe("migración SQL de Supabase", () => {
     expect(r.rows.map((x) => x.table_name)).toEqual(
       [
         "activity_log", "business_settings", "campaign_assets", "campaigns", "categories", "consents", "contacts", "media",
-        "orders", "page_views", "products", "profiles", "quote_attachments", "quotes", "status_history",
+        "orders", "page_views", "products", "profiles", "quote_attachments", "quote_documents", "quotes", "status_history",
         "studio_design_versions", "studio_designs", "works",
       ].sort(),
     );
@@ -83,6 +83,22 @@ describe("migración SQL de Supabase", () => {
     await expect(as("authenticated", ADMIN, "delete from public.consents")).rejects.toThrow();
     await db.exec("set role service_role");
     await expect(db.exec("delete from public.consents")).rejects.toThrow();
+    await db.exec("reset role");
+  });
+
+  it("la cotización en PDF: el público no la ve, y una emitida no se puede cambiar", async () => {
+    await db.exec(`insert into public.quote_documents (entity_type, entity_id, number, version, customer_name, items, valid_until, conditions, created_by)
+      values ('quote', gen_random_uuid(), 'COT-AAAAAA-1', 1, 'Cliente', '[]', '2027-01-01', 'Condiciones', 'admin')`);
+    await expect(as("anon", null, "select * from public.quote_documents")).rejects.toThrow();
+    expect(await as("authenticated", OTHER, "select * from public.quote_documents")).toHaveLength(0);
+    expect(await as("authenticated", ADMIN, "select * from public.quote_documents")).toHaveLength(1);
+    await expect(as("authenticated", ADMIN, "update public.quote_documents set customer_name = 'X'")).rejects.toThrow();
+    await db.exec("set role service_role");
+    await db.exec("update public.quote_documents set customer_name = 'Cliente 2'");
+    await db.exec("update public.quote_documents set issued_at = now()");
+    await expect(db.exec("update public.quote_documents set customer_name = 'Otro'")).rejects.toThrow(/ya fue emitida/);
+    await expect(db.exec("update public.quote_documents set issued_at = null")).rejects.toThrow(/ya fue emitida/);
+    await db.exec("delete from public.quote_documents"); // derecho de eliminación
     await db.exec("reset role");
   });
 

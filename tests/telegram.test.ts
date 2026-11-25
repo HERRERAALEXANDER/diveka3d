@@ -58,4 +58,14 @@ describe("Avisos por Telegram", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("sin Internet")));
     expect(await sendTelegram("hola")).toBe(false);
   });
+
+  it("muchos símbolos o emojis no cortan el mensaje: Telegram lo rechazaría y el aviso se perdería", () => {
+    for (const c of ["&", "<", "😀"]) {
+      const html = quoteNoticeHtml({ id: "1", code: "COT-ABC234", name: c.repeat(80), phone: "+593991234567", channel: "whatsapp", product_type: c.repeat(80), description: c.repeat(1999), photos: 0, panelUrl: "https://x.test" });
+      expect(html.length).toBeLessThan(4000);
+      expect(html).toMatch(/Abrir en el panel<\/a>$/);
+      expect(html.isWellFormed()).toBe(true);
+      expect(html.replace(/&(amp|lt|gt);/g, "")).not.toMatch(/&/);
+    }
+  });
 });

@@ -27,10 +27,6 @@ export function ProductStatusBadge({ s }: { s: ProductStatus }) {
   return <Pill t={s === "publicado" ? "ok" : s === "oculto" ? "danger" : "muted"}>{PRODUCT_STATUS_LABEL[s].split(" (")[0]}</Pill>;
 }
 
-export function SampleBadge() {
-  return <Pill t="gold">EJEMPLO</Pill>;
-}
-
 export function fmtDate(iso: string | null | undefined, withTime = false) {
   if (!iso) return "—";
   const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso);

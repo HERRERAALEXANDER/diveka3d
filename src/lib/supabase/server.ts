@@ -7,6 +7,8 @@ import { env } from "@/lib/env";
 export async function supabaseSession() {
   const store = await cookies();
   return createServerClient(env.supabaseUrl, env.supabasePublishableKey, {
+    // Solo el servidor usa la sesión: ningún código de la página puede leerla.
+    cookieOptions: { httpOnly: true, secure: process.env.NODE_ENV === "production" },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {

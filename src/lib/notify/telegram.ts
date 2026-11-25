@@ -13,6 +13,13 @@ export function telegramConfigured() {
 
 export const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+/** Escapa y acorta sin partir un emoji ni un símbolo escapado: Telegram rechaza el mensaje entero si queda cortado. */
+function short(s: string, max: number) {
+  let chars = [...s.toWellFormed()];
+  while (escapeHtml(chars.join("")).length > max) chars = chars.slice(0, Math.floor(chars.length * 0.9));
+  return escapeHtml(chars.join(""));
+}
+
 export async function sendTelegram(html: string): Promise<boolean> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
@@ -21,7 +28,7 @@ export async function sendTelegram(html: string): Promise<boolean> {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chat, text: html.slice(0, 4000), parse_mode: "HTML", disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }),
       signal: AbortSignal.timeout(6000),
     });
     if (!r.ok) console.error("[telegram] no se envió el aviso:", r.status);
@@ -57,14 +64,14 @@ export function quoteNoticeHtml(q: QuoteNotice) {
   const lines = [
     `🆕 <b>Nueva solicitud ${e(q.code)}</b>`,
     "",
-    `👤 <b>${e(q.name)}</b>`,
+    `👤 <b>${short(q.name, 300)}</b>`,
     `📱 ${e(q.phone)}${digits ? ` · <a href="https://wa.me/${digits}">Responder por WhatsApp</a>` : ""}`,
     `💬 Prefiere: ${e(CHANNEL[q.channel] ?? q.channel)}`,
     q.email ? `✉️ ${e(q.email)}` : "",
     q.instagram ? `📷 ${e(q.instagram)}` : "",
     "",
-    `🧩 <b>${e(q.product_type)}</b>`,
-    e(q.description.slice(0, 1200)),
+    `🧩 <b>${short(q.product_type, 300)}</b>`,
+    short(q.description, 2400),
     q.quantity ? `🔢 Cantidad: ${e(String(q.quantity))}` : "",
     q.desired_date ? `📅 Fecha deseada: ${e(q.desired_date)}` : "",
     q.photos ? `🖼️ ${q.photos} foto(s) de referencia` : "",

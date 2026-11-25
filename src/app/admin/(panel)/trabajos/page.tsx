@@ -1,6 +1,5 @@
 import { requireAdmin } from "@/lib/auth/session";
 import Link from "next/link";
-import { SampleBadge } from "@/components/admin/Badges";
 import { Photo } from "@/components/Photo";
 import { listWorksAdmin } from "@/lib/services/works";
 
@@ -30,7 +29,6 @@ export default async function WorksAdmin({ searchParams }: { searchParams: Promi
                   <p className="font-semibold">{w.title}</p>
                   <p className="flex flex-wrap gap-2 text-xs text-muted">
                     <span className={w.status === "publicado" ? "text-ok" : "text-danger"}>{w.status === "publicado" ? "Publicado" : "Oculto"}</span>
-                    {w.is_sample && <SampleBadge />}
                     {w.linked_product_id && <span className="text-gold-soft">Vinculado a producto</span>}
                   </p>
                 </div>

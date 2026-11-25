@@ -2,12 +2,15 @@ import { requireAdmin } from "@/lib/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fmtDate, OrderBadge, QuoteBadge } from "@/components/admin/Badges";
+import { DeleteForm } from "@/components/admin/DeleteForm";
+import { Documents } from "@/components/admin/Documents";
 import { History } from "@/components/admin/History";
 import { ConvertToOrderForm, QuoteManageForm } from "@/components/admin/QuoteForms";
 import { CONTACT_CHANNEL_LABEL, QUOTE_STATUS_LABEL } from "@/lib/domain/labels";
 import { displayPhone, formatMoney, whatsappLink } from "@/lib/links";
 import { listConsents } from "@/lib/services/consents";
 import { getQuoteDetail } from "@/lib/services/quotes";
+import { removeQuote } from "../actions";
 
 export const metadata = { title: "Cotización" };
 
@@ -52,6 +55,7 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
             <p className="whitespace-pre-line text-cream/90">{q.description}</p>
             {q.notes && <p className="mt-4 text-sm text-muted"><strong className="text-cream">Observaciones:</strong> {q.notes}</p>}
           </section>
+          <Documents owner={{ entity_type: "quote", entity_id: q.id }} order={order} />
           <section className="card p-5">
             <h2 className="mb-3 font-semibold">Datos de contacto</h2>
             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
@@ -122,6 +126,11 @@ export default async function QuoteDetail({ params }: { params: Promise<{ id: st
             )}
           </section>
           <QuoteManageForm quote={q} />
+          <section className="card space-y-3 p-5">
+            <h2 className="font-semibold">Eliminar</h2>
+            <p className="text-sm text-muted">Borra la solicitud, sus fotos, sus PDF y su historial.</p>
+            <DeleteForm id={q.id} action={removeQuote} label="Eliminar cotización" confirm={`¿Eliminar ${q.code} de ${q.name}, con sus fotos y PDF? No se puede deshacer.`} />
+          </section>
         </div>
       </div>
     </div>

@@ -6,7 +6,6 @@
 - [ ] Supabase conectado y probado (ver `SUPABASE.md`): ingresar al panel, crear un producto, enviar una cotización de prueba.
 - [ ] Logo oficial subido en Panel → Configuración.
 - [ ] Productos y trabajos REALES cargados con fotos reales.
-- [ ] Datos de ejemplo borrados (Panel → Configuración → Datos de ejemplo).
 - [ ] Enlace de TikTok confirmado y cargado (o dejado vacío).
 - [ ] Política de privacidad revisada: completar todo lo que está entre [CORCHETES], idealmente con un profesional (Ley Orgánica de Protección de Datos Personales del Ecuador).
 - [ ] `npm run check` y `npm run secrets:scan` sin errores.
@@ -38,4 +37,4 @@ Empezar GRATIS en **Netlify (plan Free)** y, si hay acogida, pasar a **Vercel Pr
 - En Supabase → Authentication → URL Configuration: poner la dirección final.
 
 ### Bloqueos antes de abrir al público
-1. Datos legales: HECHO (sin cédula, por decisión del dueño). 2. Migración 000007. 3. Cerrar registros nuevos en Supabase. 4. Revocar el token de Telegram expuesto. 5. Borrar cotizaciones de prueba. 6. Foto del Porta Medallas con derechos confirmados. 7. Precio final: $15.00 para todos, impuestos incluidos, con o sin factura (decisión del 25-11-2026).
+1. Datos legales: HECHO (sin cédula, por decisión del dueño). 2. Migración 000007. 3. Cerrar registros nuevos en Supabase. 4. Revocar el token de Telegram expuesto. 5. Borrar cotizaciones de prueba. 6. Foto del Porta Medallas con derechos confirmados. 7. Precio final: $15.00 para todos, impuestos incluidos, con o sin factura (decisión del 25-11-2026). 8. Migración 000008 (cotizaciones en PDF).

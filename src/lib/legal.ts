@@ -16,6 +16,16 @@ export const CREADOR_WEB = "vachanatasig@gmail.com";
 /** Versión vigente de cada documento. Si cambia un texto, se cambia su fecha: el registro guarda cuál aceptó cada persona. */
 export const VERSION = { terminos: "2026-11-25", privacidad: "2026-11-25", cookies: "2026-11-25", reembolsos: "2026-11-25" } as const;
 
+/** Condiciones que se proponen en cada cotización en PDF. Salen de /terminos y /reembolsos: si esos textos cambian, cambian aquí. */
+export const CONDICIONES_COTIZACION = [
+  "Nada se fabrica antes de que apruebes esta cotización.",
+  "El total está en dólares de los Estados Unidos e incluye los impuestos y recargos que correspondan. Recibirás el comprobante de venta que exige la ley.",
+  "Puedes cancelar con reembolso antes de que empecemos a imprimir. Una pieza personalizada ya impresa debe recogerse y pagarse por completo, salvo que tenga defectos.",
+  "Un producto del catálogo puede devolverse o cambiarse dentro de los 15 días hábiles siguientes a recibirlo, en el mismo estado en que se recibió.",
+  "Las líneas finas y las pequeñas diferencias de tono son propias de la impresión 3D. Esto no reduce tus derechos si una pieza sale defectuosa.",
+  "No cambiamos el precio ni las condiciones de un pedido aprobado sin tu acuerdo.",
+].join("\n");
+
 export type Documento = "terminos" | "privacidad";
 type Parte = string | { texto: string; href: string };
 

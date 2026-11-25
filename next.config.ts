@@ -8,7 +8,8 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   // Nadie puede meter la web dentro de otra página, ni cambiar a dónde envían los formularios.
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+  // En Internet, además, solo se cargan programas de la propia web (en desarrollo Next necesita más permisos).
+  { key: "Content-Security-Policy", value: `frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'${process.env.NODE_ENV === "production" ? "; script-src 'self' 'unsafe-inline'" : ""}` },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   // En Internet, obliga a usar siempre la conexión segura (https).
   ...(process.env.NODE_ENV === "production" ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }] : []),

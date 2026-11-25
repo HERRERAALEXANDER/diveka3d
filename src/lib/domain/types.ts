@@ -81,7 +81,6 @@ export interface Product {
   availability_note: string | null;
   status: ProductStatus;
   is_featured: boolean;
-  is_sample: boolean; // dato de ejemplo, debe borrarse antes de publicar
   published_at: ISODate | null;
   created_at: ISODate;
   updated_at: ISODate;
@@ -110,7 +109,6 @@ export interface Work {
   linked_product_id: ID | null;
   status: WorkStatus;
   is_featured: boolean;
-  is_sample: boolean;
   completed_on: string | null; // AAAA-MM-DD
   created_at: ISODate;
   updated_at: ISODate;
@@ -197,6 +195,38 @@ export interface Order {
   updated_at: ISODate;
 }
 
+export interface QuoteDocumentItem {
+  description: string;
+  quantity: number;
+  unit_price: number;
+}
+
+/** Cotización formal en PDF: una fila por versión. Con issued_at ya no se edita. */
+export interface QuoteDocument {
+  id: ID;
+  entity_type: "quote" | "order";
+  entity_id: ID;
+  number: string;
+  version: number;
+  customer_name: string;
+  customer_phone: string | null;
+  customer_email: string | null;
+  items: QuoteDocumentItem[];
+  discount: number;
+  shipping: number;
+  deposit: number;
+  delivery_date: string | null;
+  delivery: string | null;
+  payment_terms: string | null;
+  valid_until: string;
+  notes: string | null;
+  conditions: string;
+  issued_at: ISODate | null;
+  created_by: string;
+  created_at: ISODate;
+  updated_at: ISODate;
+}
+
 export interface StatusHistory {
   id: ID;
   entity_type: "quote" | "order";
@@ -244,6 +274,7 @@ export interface Tables {
   quote_attachments: QuoteAttachment;
   consents: Consent;
   orders: Order;
+  quote_documents: QuoteDocument;
   status_history: StatusHistory;
   activity_log: ActivityLog;
   page_views: PageView;

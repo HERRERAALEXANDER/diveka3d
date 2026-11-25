@@ -2,15 +2,19 @@ import { requireAdmin } from "@/lib/auth/session";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { OrderBadge } from "@/components/admin/Badges";
+import { DeleteForm } from "@/components/admin/DeleteForm";
 import { CopyButton } from "@/components/admin/ui";
 import { env } from "@/lib/env";
 import { trackingPath } from "@/lib/tracking";
+import { Documents } from "@/components/admin/Documents";
 import { History } from "@/components/admin/History";
 import { OrderForm, OrderStatusForm } from "@/components/admin/OrderForms";
 import { ORDER_STATUS_LABEL } from "@/lib/domain/labels";
 import { whatsappLink } from "@/lib/links";
 import { listProductsAdmin } from "@/lib/services/catalog";
+import { ownerOfOrder } from "@/lib/services/documents";
 import { getOrderDetail } from "@/lib/services/orders";
+import { removeOrder } from "../actions";
 
 export const metadata = { title: "Pedido" };
 
@@ -71,9 +75,17 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           <OrderForm order={order} products={products} />
+          <Documents owner={ownerOfOrder(order)} order={order} />
           <History items={history} labels={ORDER_STATUS_LABEL} />
         </div>
-        <OrderStatusForm order={order} />
+        <div className="space-y-6">
+          <OrderStatusForm order={order} />
+          <section className="card space-y-3 p-5">
+            <h2 className="font-semibold">Eliminar</h2>
+            <p className="text-sm text-muted">Borra el pedido y su historial. El enlace de seguimiento del cliente deja de funcionar.</p>
+            <DeleteForm id={order.id} action={removeOrder} label="Eliminar pedido" confirm={`¿Eliminar ${order.number} de ${order.customer_name}? No se puede deshacer.`} />
+          </section>
+        </div>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import "server-only";
 import type { Order, OrderStatus } from "@/lib/domain/types";
 import { getStore, UniqueViolationError } from "@/lib/store";
-import { logActivity, newId, nowISO, UserError } from "./common";
+import { logActivity, newId, nowISO, removeTraces, UserError } from "./common";
 
 type NewOrder = Pick<
   Order,
@@ -102,6 +102,15 @@ export async function setOrderStatus(id: string, status: OrderStatus, note: stri
   });
   await logActivity(actor, "pedido.estado", "order", id, `${current.number}: ${current.status} → ${status}`);
   return row;
+}
+
+export async function deleteOrder(id: string, actor: string) {
+  const store = getStore();
+  const order = await store.get("orders", id);
+  if (!order) throw new UserError("El pedido ya no existe.");
+  await removeTraces("order", id);
+  await store.remove("orders", id);
+  await logActivity(actor, "pedido.eliminar", "system", null, `Eliminó el pedido ${order.number}`);
 }
 
 /**

@@ -23,6 +23,6 @@ export function rateLimit(key: string, max: number, windowMs: number): boolean {
 
 export async function clientIp(): Promise<string> {
   const h = await headers();
-  // x-real-ip la escribe el hosting (Vercel) y el visitante no puede falsificarla; x-forwarded-for queda de respaldo.
-  return (h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0] || "local").trim().slice(0, 64);
+  // Netlify solo garantiza esta cabecera; las otras las puede inventar el visitante y quedan para uso local.
+  return (h.get("x-nf-client-connection-ip") || h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0] || "local").trim().slice(0, 64);
 }

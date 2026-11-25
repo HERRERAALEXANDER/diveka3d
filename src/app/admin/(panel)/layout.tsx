@@ -17,9 +17,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   const admin = await requireAdmin(); // segunda barrera: cada página privada verifica al administrador
   const store = getStore();
   const settings = await getSettings();
-  const [newQuotes, samples, logoBox] = await Promise.all([
+  const [newQuotes, logoBox] = await Promise.all([
     store.count("quotes", { status: "nueva" }),
-    store.count("products", { is_sample: true }).then(async (n) => n + (await store.count("works", { is_sample: true }))),
     getLogoBox(settings.logo_path),
   ]);
   return (
@@ -44,12 +43,6 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       {env.backend === "local" && (
         <p className="bg-gold-deep/25 px-4 py-1.5 text-center text-xs text-gold-soft">
           Modo de desarrollo local: los datos se guardan solo en esta computadora (carpeta .data).
-        </p>
-      )}
-      {samples > 0 && (
-        <p className="border-b border-gold/30 bg-gold/10 px-4 py-2 text-center text-xs text-gold-soft">
-          Hay {samples} datos de EJEMPLO (no reales). Bórralos en{" "}
-          <Link href="/admin/configuracion#ejemplos" className="underline">Configuración</Link> antes de publicar la web.
         </p>
       )}
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-8 lg:grid-cols-[240px_1fr]">

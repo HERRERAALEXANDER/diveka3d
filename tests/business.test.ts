@@ -9,8 +9,9 @@ import {
   updateProduct,
 } from "@/lib/services/catalog";
 import { addImages, listMedia } from "@/lib/services/media";
-import { getOrderDetail, setOrderStatus } from "@/lib/services/orders";
-import { convertQuoteToOrder, createQuote, getQuoteDetail, updateQuote } from "@/lib/services/quotes";
+import { deleteOrder, getOrderDetail, setOrderStatus } from "@/lib/services/orders";
+import { convertQuoteToOrder, createQuote, deleteQuote, getQuoteDetail, updateQuote } from "@/lib/services/quotes";
+import { startDocument } from "@/lib/services/documents";
 import { createWork, listPublishedWorks } from "@/lib/services/works";
 import { freshStore, fakeImage, pngFile, storageFiles, validQuoteForm } from "./helpers/fixtures";
 
@@ -180,5 +181,28 @@ describe("9-10. Pedidos", () => {
     expect(d?.order.status).toBe("entregado");
     expect(d?.order.delivered_at).not.toBeNull();
     expect(d?.history.map((h) => h.to_status)).toEqual(["entregado", "listo", "en_impresion", "confirmado", "pendiente_confirmar"]);
+  });
+});
+
+describe("Eliminar cotizaciones y pedidos", () => {
+  it("borra fotos, PDF, historial y actividad de esa persona, y nada de las demás", async () => {
+    const store = freshStore();
+    const q = await createQuote(quoteInputSchema.parse(validQuoteForm), [await pngFile()]);
+    const otra = await createQuote(quoteInputSchema.parse({ ...validQuoteForm, name: "Otra Persona" }), [await pngFile()]);
+    await startDocument({ entity_type: "quote", entity_id: q.id }, ADMIN);
+    const { order } = await convertQuoteToOrder(q.id, ADMIN);
+    await expect(deleteQuote(q.id, ADMIN)).rejects.toThrow(order.number); // primero el pedido
+    const fotos = () => storageFiles("private-uploads").filter((f) => f.includes(q.id) || f.includes(otra.id));
+    expect(fotos()).toHaveLength(2);
+    await deleteOrder(order.id, ADMIN);
+    await deleteQuote(q.id, ADMIN);
+    expect(await getQuoteDetail(q.id)).toBeNull();
+    expect(fotos().every((f) => f.includes(otra.id))).toBe(true);
+    for (const t of ["quote_documents", "status_history", "activity_log"] as const) {
+      expect(JSON.stringify(await store.list(t, {})), t).not.toMatch(new RegExp(`${q.id}|${order.id}|María Pérez`));
+    }
+    expect((await getQuoteDetail(otra.id))!.attachments).toHaveLength(1);
+    await expect(deleteQuote(q.id, ADMIN)).rejects.toThrow("ya no existe");
+    await expect(deleteOrder(order.id, ADMIN)).rejects.toThrow("ya no existe");
   });
 });

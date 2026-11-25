@@ -4,11 +4,13 @@ import { useFormStatus } from "react-dom";
 
 export type ActionState = { ok?: boolean; message?: string; fields?: Record<string, string> };
 
-export function SubmitButton({ children, className = "btn-gold", pendingText = "Guardando…", confirm }: {
+export function SubmitButton({ children, className = "btn-gold", pendingText = "Guardando…", confirm, value }: {
   children: React.ReactNode;
   className?: string;
   pendingText?: string;
   confirm?: string;
+  /** Con varios botones en un formulario: llega al servidor como "accion". */
+  value?: string;
 }) {
   const { pending } = useFormStatus();
   return (
@@ -16,6 +18,7 @@ export function SubmitButton({ children, className = "btn-gold", pendingText = "
       type="submit"
       className={className}
       disabled={pending}
+      {...(value ? { name: "accion", value } : {})}
       onClick={(e) => {
         if (confirm && !window.confirm(confirm)) e.preventDefault();
       }}

@@ -32,6 +32,9 @@ No hace falta pedir consentimiento: medido en navegador, 6 páginas, 0 cookies g
 ## Registro de aceptación
 Tabla `consents` (migración 000007). Se ve en Panel → Cotizaciones → cada solicitud. Guarda fecha y hora, documento, versión, texto exacto, forma, página, navegador y huella de la conexión. No se edita ni se borra desde la web. Mientras no se corra la migración, queda anotado en Actividad.
 
+## Cotización en PDF
+Tabla `quote_documents` (migración 000008), una fila por versión. Una versión emitida no se puede editar (lo impide la base de datos); sí borrar, si alguien pide eliminar sus datos. Las condiciones salen de `CONDICIONES_COTIZACION` (src/lib/legal.ts): si cambian Términos o Reembolsos, cambiarlas también. No lleva cédula ni RUC del cliente y no es factura.
+
 ## Registro de tratamiento (borrador para la SPDP)
 - Base: Cotizaciones y pedidos DIVEKA. Titulares: clientes y personas interesadas.
 - Datos: nombre, teléfono, forma de contacto, producto, descripción, cantidad, fecha, fotos, constancia de aceptación.

@@ -107,13 +107,12 @@ export async function getProduct(id: string) {
   return getStore().get("products", id);
 }
 
-export async function createProduct(input: ProductInput, actor: string, opts: { is_sample?: boolean } = {}): Promise<Product> {
+export async function createProduct(input: ProductInput, actor: string): Promise<Product> {
   const now = nowISO();
   const product: Product = {
     id: newId(),
     slug: await uniqueSlug("products", slugify(input.name)),
     ...input,
-    is_sample: opts.is_sample ?? false,
     published_at: input.status === "publicado" ? now : null,
     created_at: now,
     updated_at: now,

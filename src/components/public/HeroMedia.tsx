@@ -1,14 +1,9 @@
 "use client";
-import { ImgSegura, SinFoto } from "@/components/Photo";
+import { SinFoto } from "@/components/Photo";
 import { useEffect, useRef, useState } from "react";
 
-/**
- * Medio principal de la portada.
- * - Si hay video del trabajo real: se reproduce en silencio y en bucle, con botón de pausa
- *   (y NO arranca solo si la persona pidió "reducir movimiento" en su equipo).
- * - Si no hay video: muestra la foto grande.
- */
-export function HeroMedia({ videoUrl, posterUrl, posterSmUrl, alt }: { videoUrl: string | null; posterUrl: string | null; posterSmUrl?: string | null; alt: string }) {
+/** Video real del trabajo en la portada: en silencio, en bucle, con pausa, y sin arrancar solo si la persona pidió "reducir movimiento". */
+export function HeroMedia({ videoUrl, alt }: { videoUrl: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [videoFallo, setVideoFallo] = useState(false);
@@ -20,13 +15,12 @@ export function HeroMedia({ videoUrl, posterUrl, posterSmUrl, alt }: { videoUrl:
     if (!reduce) v.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }, [videoUrl]);
 
-  if (videoUrl && !videoFallo) {
+  if (!videoFallo) {
     return (
       <div className="relative h-full w-full">
         <video
           ref={ref}
           src={videoUrl}
-          poster={posterUrl ?? undefined}
           muted
           loop
           playsInline
@@ -52,23 +46,5 @@ export function HeroMedia({ videoUrl, posterUrl, posterSmUrl, alt }: { videoUrl:
       </div>
     );
   }
-  if (!posterUrl) {
-    return (
-      <SinFoto texto="Foto o video pendiente" alt={alt} className="h-full w-full" />
-    );
-  }
-  return (
-    <ImgSegura
-      respaldo={<SinFoto texto="Foto no disponible" alt={alt} className="h-full w-full" />}
-      src={posterUrl}
-      srcSet={posterSmUrl ? `${posterSmUrl} 640w, ${posterUrl} 1600w` : undefined}
-      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 560px"
-      alt={alt}
-      width={1600}
-      height={1600}
-      fetchPriority="high"
-      decoding="async"
-      className="h-full w-full object-cover"
-    />
-  );
+  return <SinFoto texto="Video no disponible" alt={alt} className="h-full w-full" />;
 }

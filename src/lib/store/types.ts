@@ -49,6 +49,7 @@ export const UNIQUE_KEYS: Partial<Record<TableName, string[][]>> = {
   works: [["slug"]],
   quotes: [["code"]],
   orders: [["number"], ["quote_id"]],
+  quote_documents: [["number"]],
   page_views: [["day", "path", "kind"]],
 };
 

@@ -51,13 +51,12 @@ export async function getWork(id: string) {
   return getStore().get("works", id);
 }
 
-export async function createWork(input: WorkInput, actor: string, opts: { is_sample?: boolean } = {}): Promise<Work> {
+export async function createWork(input: WorkInput, actor: string): Promise<Work> {
   const now = nowISO();
   const row = await getStore().insert("works", {
     id: newId(),
     slug: await uniqueSlug("works", slugify(input.title)),
     ...input,
-    is_sample: opts.is_sample ?? false,
     created_at: now,
     updated_at: now,
   });

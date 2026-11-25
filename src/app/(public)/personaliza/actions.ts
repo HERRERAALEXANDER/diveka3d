@@ -51,7 +51,7 @@ export async function submitQuote(_prev: QuoteFormState, fd: FormData): Promise<
   const desc = String(values.description ?? "");
   if (refLine && !desc.includes(refLine)) values.description = `${refLine}
 
-${desc}`.slice(0, 2000);
+${desc}`.slice(0, 2000).toWellFormed();
   const parsed = quoteInputSchema.safeParse(values);
   if (refLine) values.description = desc; // si hay errores, el cliente ve su texto tal como lo escribió
   if (!parsed.success) return fail("Revisa los campos marcados en rojo.", fieldErrors(parsed.error));

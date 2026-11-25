@@ -35,6 +35,8 @@ export async function middleware(request: NextRequest) {
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
       {
+        // Solo el servidor usa la sesión: ningún código de la página puede leerla.
+        cookieOptions: { httpOnly: true, secure: process.env.NODE_ENV === "production" },
         cookies: {
           getAll: () => request.cookies.getAll(),
           setAll: (list) => {

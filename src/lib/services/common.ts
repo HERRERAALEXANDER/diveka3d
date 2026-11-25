@@ -13,6 +13,14 @@ export class UserError extends Error {
   }
 }
 
+/** Borra todo lo que guarda datos de la persona alrededor de una cotización o pedido: PDF, historial y actividad. */
+export async function removeTraces(entity_type: "quote" | "order", entity_id: string) {
+  const store = getStore();
+  for (const table of ["quote_documents", "status_history", "activity_log"] as const) {
+    for (const row of await store.list(table, { where: { entity_type, entity_id } })) await store.remove(table, row.id);
+  }
+}
+
 export async function logActivity(
   actor: string,
   action: string,

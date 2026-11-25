@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/auth/session";
 import Link from "next/link";
-import { ProductStatusBadge, SampleBadge } from "@/components/admin/Badges";
+import { ProductStatusBadge } from "@/components/admin/Badges";
 import { Photo } from "@/components/Photo";
 import { PRODUCT_STATUS_LABEL } from "@/lib/domain/labels";
 import { PRODUCT_STATUSES, type ProductStatus } from "@/lib/domain/types";
@@ -53,7 +53,6 @@ export default async function ProductsAdmin({ searchParams }: { searchParams: Pr
                 <Link href={`/admin/productos/${p.id}`} className="font-semibold hover:text-gold-soft">{p.name}</Link>
                 <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
                   <ProductStatusBadge s={p.status} />
-                  {p.is_sample && <SampleBadge />}
                   {p.is_featured && <span className="text-gold">★ Destacado</span>}
                   <span>{p.category_id ? catName[p.category_id] : "Sin categoría"}</span>
                   <span>{formatMoney(p.price) ?? "Precio a cotizar"}</span>

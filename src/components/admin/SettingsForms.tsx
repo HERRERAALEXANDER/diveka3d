@@ -2,7 +2,6 @@
 import { useActionState, useState } from "react";
 import {
   deleteCategoryAction,
-  samplesAction,
   saveCategoryAction,
   saveSettings,
   uploadLogo,
@@ -146,30 +145,5 @@ export function CategoriesForm({ categories }: { categories: Category[] }) {
         <CategoryRow />
       </ul>
     </section>
-  );
-}
-
-export function SamplesForm({ count }: { count: number }) {
-  const [state, action] = useActionState<ActionState, FormData>(samplesAction, {});
-  return (
-    <form action={action} id="ejemplos" className="card space-y-3 border-gold/40 p-5">
-      <h2 className="font-semibold">Datos de ejemplo</h2>
-      <p className="text-sm text-muted">
-        Sirven para ver la web funcionando antes de cargar tu información real. Están marcados como [EJEMPLO], no tienen fotos ni precios.
-        {count > 0 ? ` Ahora hay ${count} cargados.` : ""}
-      </p>
-      <FormMessage state={state} />
-      {count > 0 ? (
-        <>
-          <input type="hidden" name="op" value="remove" />
-          <SubmitButton className="btn-danger btn-sm" pendingText="Borrando…" confirm="¿Borrar todos los datos de ejemplo?">Borrar datos de ejemplo</SubmitButton>
-        </>
-      ) : (
-        <>
-          <input type="hidden" name="op" value="load" />
-          <SubmitButton className="btn-outline btn-sm" pendingText="Cargando…">Cargar datos de ejemplo</SubmitButton>
-        </>
-      )}
-    </form>
   );
 }
