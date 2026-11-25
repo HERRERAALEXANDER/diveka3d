@@ -1,0 +1,29 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Datos locales de desarrollo (base de datos y fotos de prueba). No se suben.
+.data/
+.data-test*/
+
+# Claves y configuración privada. NUNCA se suben.
+.env
+.env.local
+.env.*.local
+!.env.example
+
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de las pruebas en navegador
+.playwright-mcp/
+
+# Trabajo interno y capturas. No se suben.
+.claude/
+graphify-out/
+docs/capturas/
+.netlify/

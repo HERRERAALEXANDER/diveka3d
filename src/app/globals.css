@@ -1,0 +1,1181 @@
+@import "tailwindcss";
+
+/* Identidad DIVEKA: negro y dorado, elegante y legible. */
+@theme {
+  --color-ink: #111216;
+  --color-surface: #1a1b20;
+  --color-surface-2: #25272b;
+  --color-line: #2f3137;
+  --color-gold: #d8ae60;
+  --color-gold-soft: #e8c98a;
+  --color-gold-deep: #a98235;
+  --color-cream: #f5f2e9;
+  --color-muted: #a7a9b0;
+  --color-ivory: #f5f2e9;
+  --color-charcoal: #111216;
+  --color-danger: #f08a7e;
+  --color-ok: #8fd19e;
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: rgb(212 175 55 / 0.15);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+select {
+  background-color: #1e1f23;
+  color: var(--color-cream);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-gold {
+  @apply btn bg-gold text-[#111216] shadow-[0_10px_30px_-12px_rgba(216,174,96,0.8)] hover:bg-gold-soft hover:shadow-[0_14px_36px_-10px_rgba(216,174,96,0.9)];
+  transition-property: background-color, box-shadow, transform;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+@utility btn-outline {
+  @apply btn border border-white/20 text-cream hover:border-gold/70 hover:text-gold-soft;
+}
+@utility btn-ghost {
+  @apply btn text-cream hover:bg-white/5;
+}
+@utility btn-danger {
+  @apply btn border border-danger/50 text-danger hover:bg-danger/10;
+}
+@utility btn-sm {
+  @apply min-h-9 px-3.5 py-1.5 text-xs;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface;
+}
+@utility card-hover {
+  @apply transition-[border-color,box-shadow,transform] duration-300 hover:border-white/20;
+}
+@utility section-title {
+  @apply font-display text-3xl leading-tight font-semibold tracking-tight sm:text-[2.6rem];
+}
+@utility input {
+  @apply block w-full rounded-xl border border-[#3a3c42] bg-[#1a1b1f] px-3.5 py-2.5 text-base text-cream placeholder:text-muted/90 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/40 focus-visible:outline-none focus:border-gold sm:text-sm;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-cream;
+}
+@utility hint {
+  @apply mt-1 text-xs text-muted;
+}
+@utility field-error {
+  @apply mt-1 text-sm text-danger;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-gold uppercase;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Entrada suave al cargar y al bajar por la página. Se desactiva si la persona prefiere menos movimiento. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-1 {
+    animation-delay: 0.08s;
+  }
+  .rise-2 {
+    animation-delay: 0.18s;
+  }
+  .rise-3 {
+    animation-delay: 0.3s;
+  }
+}
+
+/* =====================================================================
+   PANEL DE ADMINISTRACIÓN: más claro y legible (solo dentro de .admin-shell).
+   Sube el brillo de fondos, bordes y textos secundarios, y destaca los títulos.
+   ===================================================================== */
+.admin-shell {
+  --color-ink: #15161a;
+  --color-surface: #1f2026;
+  --color-surface-2: #282a31;
+  --color-line: #3a3c44;
+  --color-muted: #c3c6ce;
+  --color-cream: #f7f6f3;
+  background:
+    radial-gradient(ellipse 70% 40% at 100% 0%, rgb(216 174 96 / 0.08), transparent 60%),
+    var(--color-ink);
+  min-height: 100dvh;
+}
+.admin-shell .card {
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -16px rgb(0 0 0 / 0.7);
+}
+/* Título de cada página */
+.admin-shell main h1 {
+  font-size: 1.9rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.admin-shell main h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.6rem;
+  border-radius: 3px;
+  background: var(--color-gold);
+}
+/* Títulos de secciones y tarjetas: más grandes, blancos y con marca dorada */
+.admin-shell main h2 {
+  color: #fff;
+  font-weight: 650;
+}
+.admin-shell main .card > h2,
+.admin-shell main section > h2,
+.admin-shell main .card > header h2,
+.admin-shell main .card > div:first-child > h2,
+.admin-shell main form.card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.125rem;
+}
+.admin-shell main .card > h2::before,
+.admin-shell main section > h2::before,
+.admin-shell main .card > div:first-child > h2::before,
+.admin-shell main form.card > h2::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 2px;
+  background: var(--color-gold);
+  flex-shrink: 0;
+}
+.admin-shell main h3 {
+  color: #fff;
+}
+.admin-shell .label {
+  color: #fff;
+}
+.admin-shell .hint {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+.admin-shell .input {
+  background-color: #2a2c33;
+  border-color: #4a4d56;
+}
+.admin-shell .btn-outline {
+  border-color: rgb(255 255 255 / 0.28);
+  color: #fff;
+}
+.admin-shell .btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-soft);
+}
+.admin-shell table th {
+  color: var(--color-gold-soft);
+  font-weight: 600;
+}
+
+/* =====================================================================
+   WEB PÚBLICA (.tienda): carbono profundo y oro cepillado.
+   La pieza impresa en 3D es el motivo: capas, plano de corte láser y metal pulido.
+   El panel no usa esta clase y no cambia.
+   ===================================================================== */
+body:has(> .tienda) {
+  background: #07080a;
+}
+.tienda {
+  /* Tokens semánticos. REGLA: sobre --bg-* solo van --text-* claros o --accent-gold*; el texto oscuro
+     (--text-on-gold) existe únicamente para superficies doradas. tests/contraste.test.ts lo vigila. */
+  --bg-page: #07080a;
+  --bg-surface: #101218;
+  --bg-surface-raised: #181b22;
+  --text-primary: #f5f5f0;
+  --text-muted: #b8b8b0;
+  --text-on-gold: #140d02;
+  --accent-gold: #d4af37;
+  --accent-gold-soft: #f3e5ab;
+  --border-gold: rgb(212 175 55 / 0.18);
+  --font-title: var(--font-oxanium, var(--font-inter)), system-ui, sans-serif;
+  --font-body: var(--font-jakarta, var(--font-inter)), system-ui, sans-serif;
+  --btn-tiempo: 200ms;
+  --btn-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Las clases de Tailwind (text-cream, text-muted, bg-surface…) leen esos tokens. */
+  --color-ink: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-surface-2: var(--bg-surface-raised);
+  --color-line: var(--border-gold);
+  --color-muted: var(--text-muted);
+  --color-cream: var(--text-primary);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-soft);
+  --color-gold-deep: #996515;
+  --oro: linear-gradient(100deg, #b98a2e, #d4af37 24%, #f3e5ab 47%, #dcbc55 62%, #b98a2e);
+  /* Oro para letras: sin las zonas oscuras del metal, para que se lea completo. */
+  --oro-letra: linear-gradient(100deg, #d4af37, #e6c964 24%, #f3e5ab 47%, #e6c964 70%, #d4af37);
+  --veta: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px, rgb(0 0 0 / 0.025) 3px 4px, transparent 4px 7px);
+  --sale: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: var(--font-title);
+  --font-sans: var(--font-body);
+  --font-dato: var(--font-jetbrains, ui-monospace), monospace;
+  position: relative;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 80rem 50rem at 85% -10rem, rgb(153 101 21 / 0.16), transparent 70%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.012) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.22) 0 2px, transparent 2px 5px),
+    var(--color-ink);
+}
+.tienda ::selection {
+  background: var(--accent-gold);
+  color: var(--text-on-gold);
+}
+
+/* ---------- Tipografía ---------- */
+.tienda :is(h1, h2, h3, summary, .font-display, .section-title) {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.tienda :is(h3, summary) {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+/* Títulos con grosor: capas de filamento dorado detrás de la cara. */
+.tienda :is(.section-title, .cama h1, h1.font-display, h3.font-display) {
+  --g: 0.0095em;
+  text-shadow:
+    calc(var(--g) * 1) calc(var(--g) * 1.5) 0 #8a6828,
+    calc(var(--g) * 2) calc(var(--g) * 3) 0 #4c360e,
+    calc(var(--g) * 3) calc(var(--g) * 4.5) 0 #7c5d22,
+    calc(var(--g) * 4) calc(var(--g) * 6) 0 #40300e,
+    calc(var(--g) * 5) calc(var(--g) * 7.5) 0 #664c1a,
+    calc(var(--g) * 6) calc(var(--g) * 9) 0 #2e220a,
+    calc(var(--g) * 6) 0.2em 0.22em rgb(0 0 0 / 0.75);
+}
+/* Cifras y precios dorados: pieza maciza. */
+.cifra3d,
+.dato .oro-texto,
+.cierre-impreso .oro-texto {
+  filter: drop-shadow(0.012em 0.018em 0 #8a6828) drop-shadow(0.012em 0.018em 0 #4c360e) drop-shadow(0.012em 0.018em 0 #664c1a);
+}
+.cierre-impreso h2 {
+  text-shadow: none;
+}
+.cifra3d {
+  display: inline-block;
+  color: var(--accent-gold-soft);
+  font-variant-numeric: tabular-nums;
+}
+/* Fichas: íconos montados en una pieza con espesor. */
+.ficha {
+  border-radius: 0.5rem;
+  background: linear-gradient(#2a2d35, #16191f);
+  box-shadow: inset 0 0 0 1px rgb(212 175 55 / 0.45), inset 0 1px 0 rgb(243 229 171 / 0.4), 0 1px 0 #0c0d11, 0 2px 0 #5c4517, 0 3px 0 #0c0d11, 0 4px 0 #5c4517;
+}
+.tienda .section-title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.1;
+}
+.tienda :is(.eyebrow, .sello) {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #e3c46a;
+}
+.tienda .sello {
+  text-transform: uppercase;
+}
+.tienda .dato {
+  font-family: var(--font-dato);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.tienda .container-page {
+  max-width: 78rem;
+}
+.tienda main {
+  padding-bottom: 6rem;
+}
+.oro-texto {
+  color: transparent;
+  background: var(--oro-letra) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Botones: lingote cepillado sobre capas impresas ---------- */
+.tienda :is(.btn-gold, .btn-outline, .btn-wa, .btn-ghost) {
+  font-family: var(--font-title);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.tienda :is(.btn-gold, .btn-outline, .btn-wa) {
+  --capa-a: #8a6420;
+  --capa-b: #4c360e;
+  --filo: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --resplandor: 0 14px 26px -14px rgb(212 175 55 / 0.35);
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--veta), var(--oro);
+  color: var(--text-on-gold);
+  margin-bottom: 3px;
+  box-shadow: var(--filo), 0 1px 0 var(--capa-b), 0 2px 0 var(--capa-a), 0 3px 0 var(--capa-b), var(--resplandor);
+  transition:
+    transform var(--btn-tiempo) var(--btn-curva),
+    box-shadow var(--btn-tiempo) var(--btn-curva),
+    color var(--btn-tiempo) var(--btn-curva);
+}
+.tienda :is(.btn-outline, .btn-wa) {
+  --capa-a: #3a2f15;
+  --capa-b: #0c0d11;
+  --filo: inset 0 0 0 1px rgb(212 175 55 / 0.45);
+  --resplandor: 0 14px 24px -14px rgb(212 175 55 / 0);
+  background: linear-gradient(#22262f, #14171d 60%);
+  color: var(--text-primary);
+}
+.tienda .btn-wa svg {
+  color: #2bd46c;
+}
+.tienda .btn-sm:is(.btn-gold, .btn-outline, .btn-wa) {
+  margin-bottom: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tienda :is(.btn-gold, .btn-outline, .btn-wa):not(:disabled):hover {
+    --resplandor: 0 12px 30px -6px rgb(212 175 55 / 0.5);
+    transform: translateY(-2px);
+  }
+  .tienda :is(.btn-outline, .btn-wa):not(:disabled):hover {
+    --filo: inset 0 0 0 1px rgb(243 229 171 / 0.85);
+    --resplandor: 0 12px 30px -8px rgb(212 175 55 / 0.35);
+    color: var(--accent-gold-soft);
+  }
+}
+.tienda :is(.btn-gold, .btn-outline, .btn-wa):not(:disabled):active {
+  --resplandor: 0 4px 10px -6px rgb(212 175 55 / 0.3);
+  transform: scale(0.98);
+}
+/* Con "reducir movimiento" el botón responde solo con luz, sin desplazarse. */
+@media (prefers-reduced-motion: reduce) {
+  .tienda :is(.btn-gold, .btn-outline, .btn-wa):not(:disabled):is(:hover, :active) {
+    transform: none;
+  }
+}
+
+/* ---------- Superficies ---------- */
+.tienda .card,
+.placa {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background:
+    linear-gradient(160deg, rgb(243 229 171 / 0.055), transparent 38%),
+    linear-gradient(#13161d, #0d0f14);
+  /* Canto de la placa: tres capas impresas. */
+  box-shadow: inset 0 1px 0 rgb(243 229 171 / 0.2), 0 1px 0 #0a0b0f, 0 2px 0 #4a3813, 0 3px 0 #0a0b0f, 0 4px 0 #3a2c0f, 0 30px 50px -30px #000;
+}
+/* Luz que sigue al cursor (las variables las pone Destello.tsx). */
+.lux::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), rgb(243 229 171 / 0.17), transparent 65%);
+  transition: opacity 0.4s;
+}
+.lux::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(14rem circle at var(--mx, 50%) var(--my, 0%), #f3e5ab, rgb(212 175 55 / 0.5) 40%, transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 0.4s;
+}
+.lux-tilt {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--sale), box-shadow 0.5s var(--sale);
+}
+.lux[data-activo]::before,
+.lux[data-activo]::after,
+.lux:focus-visible::after,
+.lux:has(:focus-visible)::after {
+  opacity: 1;
+}
+/* ---------- Escena de cine (Cine.tsx) ---------- */
+.cine {
+  position: relative;
+  overflow: hidden;
+  height: 70svh;
+  background: var(--bg-page);
+}
+@media (min-width: 48rem) {
+  .cine {
+    height: 100svh;
+  }
+}
+.cine-marco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.cine-foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cine-marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 55%, rgb(7 8 10 / 0.85));
+  box-shadow: inset 0 0 0 1px rgb(212 175 55 / 0.4);
+}
+.cine-titulo {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1.25rem 2.5rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+/* ---------- Fotos reales con profundidad ---------- */
+.foto3d {
+  perspective: 1100px;
+}
+.foto3d-placa {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.7rem;
+  background: var(--color-surface-2);
+}
+.foto3d-brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Filo de oro por encima de la foto. */
+.foto3d-placa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(212 175 55 / 0.35), inset 0 1px 0 rgb(243 229 171 / 0.4);
+  pointer-events: none;
+}
+.sin-foto {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgb(212 175 55 / 0.14), transparent 70%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.02) 0 3px, transparent 3px 6px),
+    var(--color-surface-2);
+}
+.visor::backdrop {
+  background: rgb(4 5 6 / 0.9);
+}
+.giro {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+.tienda .card-hover:hover {
+  border-color: rgb(212 175 55 / 0.45);
+  box-shadow: inset 0 1px 0 rgb(243 229 171 / 0.3), 0 1px 0 #0a0b0f, 0 2px 0 #8a6828, 0 3px 0 #0a0b0f, 0 4px 0 #664c1a, 0 34px 50px -28px rgb(153 101 21 / 0.45);
+}
+/* Sección elevada: filo dorado arriba y abajo. */
+.franja {
+  position: relative;
+  background: linear-gradient(#0e1015, #0a0b0f);
+}
+.franja::before,
+.franja::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(212 175 55 / 0.55) 30%, #f3e5ab 50%, rgb(212 175 55 / 0.55) 70%, transparent);
+}
+.franja::before {
+  top: 0;
+}
+.franja::after {
+  bottom: 0;
+}
+.tienda .input {
+  background-color: #0a0b0f;
+  border-color: rgb(212 175 55 / 0.5);
+  border-radius: 0.55rem;
+}
+.tienda .input {
+  min-width: 0;
+}
+.tienda .input::placeholder {
+  color: #a19b8d;
+}
+.tienda .input:focus-visible {
+  border-color: #f3e5ab;
+}
+.tienda input[type="checkbox"] {
+  accent-color: #d4af37;
+}
+.tienda summary {
+  transition: color 0.2s;
+}
+/* Preguntas: abren con altura animada donde el navegador lo permite. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 0.45s var(--sale), content-visibility 0.45s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+}
+
+/* Cabecera y pie: siempre texto claro sobre carbón, sin transparencias. */
+.cabecera,
+.pie {
+  background: #07080a;
+  color: #ffffff;
+}
+.tienda :is(.cabecera nav a:not(.btn-gold, [aria-current]), .pie a:not(.underline), .pie li) {
+  color: #ffffff;
+}
+.tienda .pie .eyebrow {
+  color: var(--accent-gold-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .tienda :is(.cabecera nav a:not(.btn-gold), .pie a):hover {
+    color: var(--accent-gold-soft);
+  }
+}
+.marca {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+.marca small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold-soft);
+}
+/* Documentos legales. */
+.legal :is(p, li) {
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+.legal h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.35rem;
+  color: var(--accent-gold-soft);
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal p + p,
+.legal :is(ul, ol) + p,
+.legal p + :is(ul, ol) {
+  margin-top: 0.75rem;
+}
+.legal :is(ul, ol) {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal ol {
+  list-style: decimal;
+}
+.legal a {
+  color: var(--accent-gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Alto contraste del sistema: las letras doradas dejan de depender del degradado. */
+@media (forced-colors: active) {
+  .oro-texto {
+    color: CanvasText !important;
+    background: none !important;
+  }
+}
+
+/* ---------- Encabezado: la línea dorada avanza con la página (eje Z) ---------- */
+.cabecera::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #996515, #d4af37 60%, #f3e5ab);
+}
+
+/* ---------- Portada ---------- */
+.portada {
+  background:
+    radial-gradient(ellipse 46rem 34rem at 74% 48%, rgb(212 175 55 / 0.17), transparent 68%),
+    radial-gradient(ellipse 30rem 22rem at 0% 100%, rgb(153 101 21 / 0.16), transparent 70%);
+}
+.portada p {
+  text-wrap: balance;
+}
+.titular {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 12.2vw, 3.6rem);
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+}
+@media (min-width: 40rem) {
+  .titular {
+    font-size: clamp(3.6rem, 6vw, 5.5rem);
+  }
+}
+.escenario {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  user-select: none;
+}
+@media (min-width: 64rem) {
+  .escenario {
+    aspect-ratio: auto;
+    height: clamp(28rem, 100svh - 13.5rem, 42rem);
+  }
+}
+.escenario canvas {
+  position: absolute;
+  inset: 2.8rem 0 3.6rem;
+  width: 100%;
+  height: calc(100% - 6.4rem);
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 1rem;
+}
+.escenario canvas:active {
+  cursor: grabbing;
+}
+.escuadra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --l: rgb(212 175 55 / 0.7);
+  background:
+    linear-gradient(var(--l) 0 0) 0 0 / 22px 1px, linear-gradient(var(--l) 0 0) 0 0 / 1px 22px,
+    linear-gradient(var(--l) 0 0) 100% 0 / 22px 1px, linear-gradient(var(--l) 0 0) 100% 0 / 1px 22px,
+    linear-gradient(var(--l) 0 0) 0 100% / 22px 1px, linear-gradient(var(--l) 0 0) 0 100% / 1px 22px,
+    linear-gradient(var(--l) 0 0) 100% 100% / 22px 1px, linear-gradient(var(--l) 0 0) 100% 100% / 1px 22px;
+  background-repeat: no-repeat;
+}
+.escenario-datos,
+.escenario-pie {
+  position: absolute;
+  inset-inline: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.25rem;
+  font-family: var(--font-dato);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.escenario-datos {
+  top: 0.9rem;
+  justify-content: flex-start;
+  gap: 1.5rem;
+}
+/* Avance como filo de oro, sin cajas. */
+.avance {
+  flex: 1;
+  height: 1px;
+  margin-right: 1.5rem;
+  background: rgb(212 175 55 / 0.22);
+}
+.avance > span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0.333);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #b98a2e, #f3e5ab);
+  transition: transform 0.6s linear;
+}
+.pista {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.escenario-datos b {
+  font-weight: 500;
+  color: var(--color-gold-soft);
+}
+.escenario-pie {
+  bottom: 0.7rem;
+}
+.escenario-pie button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  border: 1px solid rgb(212 175 55 / 0.4);
+  border-radius: 0.5rem;
+  background: rgb(7 8 10 / 0.75);
+  color: var(--color-gold-soft);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    transform var(--btn-tiempo) var(--btn-curva),
+    box-shadow var(--btn-tiempo) var(--btn-curva),
+    border-color var(--btn-tiempo) var(--btn-curva);
+}
+.escenario-pie button:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .escenario-pie button:hover {
+    border-color: #f3e5ab;
+    box-shadow: 0 10px 24px -8px rgb(212 175 55 / 0.4);
+  }
+  .escenario-pie button:hover:not(:active) {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .escenario-pie button:is(:hover, :active) {
+    transform: none !important;
+  }
+}
+/* Barra de capas, como la de un programa laminador. */
+.barra-z {
+  position: absolute;
+  top: 15%;
+  right: 0.35rem;
+  height: 66%;
+  width: 2rem;
+  margin: 0;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: linear-gradient(90deg, transparent calc(50% - 1px), rgb(212 175 55 / 0.35) 0 calc(50% + 1px), transparent 0);
+  cursor: ns-resize;
+  touch-action: none;
+}
+.barra-z::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--oro);
+  box-shadow: 0 2px 0 #4c360e, 0 6px 12px -2px #000;
+}
+.barra-z::-moz-range-thumb {
+  width: 26px;
+  height: 14px;
+  border: 0;
+  border-radius: 4px;
+  background: #d4af37;
+  box-shadow: 0 6px 12px -2px #000;
+}
+
+/* Encabezado de páginas internas: curvas de nivel grabadas. */
+.cama {
+  background:
+    radial-gradient(ellipse 44rem 22rem at 88% 20%, rgb(212 175 55 / 0.18), transparent 70%),
+    repeating-radial-gradient(ellipse 60rem 30rem at 92% 120%, transparent 0 14px, rgb(212 175 55 / 0.1) 14px 15px);
+}
+
+/* ---------- Categorías: piezas dibujadas en capas ---------- */
+.cat {
+  overflow: hidden;
+}
+.cat .pieza {
+  transition: transform 0.7s var(--sale);
+}
+.cat:hover .pieza,
+.cat:focus-visible .pieza {
+  transform: translateY(-6px) scale(1.05);
+}
+/* Fotos de la categoría: fundido sobre la pieza; se van más rápido de lo que llegan. */
+.cat-fotos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cat-fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bg-surface-raised);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.25s var(--btn-curva), transform 0.25s var(--btn-curva);
+}
+.cat-fotos img[data-activa] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s var(--btn-curva), transform 1.9s var(--btn-curva);
+}
+/* Al cambiar de foto, la anterior espera debajo a que llegue la nueva: así no asoma la pieza. */
+.cat-fotos:has(img[data-activa]) img:not([data-activa]) {
+  transition: opacity 0.2s 0.45s, transform 0s 0.65s;
+}
+.cat-fotos img[data-activa] {
+  z-index: 1;
+}
+.cat-puntos {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.cat-puntos[data-activa] {
+  opacity: 1;
+}
+.cat-puntos i {
+  width: 1.1rem;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 3px #000;
+}
+.cat-puntos i[data-activa] {
+  background: var(--accent-gold-soft);
+}
+.cat-flecha {
+  border: 1px solid rgb(212 175 55 / 0.45);
+  color: var(--color-gold-soft);
+  transition: background-color 0.3s, color 0.3s;
+}
+.cat:hover .cat-flecha {
+  background: var(--accent-gold);
+  color: var(--text-on-gold);
+}
+
+/* ---------- Pasos: escalera de capas (Revelar.tsx la imprime) ---------- */
+.capas-paso {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 4rem;
+}
+.capas-paso i {
+  height: 7px;
+  border-radius: 3px;
+  background: rgb(212 175 55 / 0.1);
+}
+.capas-paso i[data-lista] {
+  background: var(--veta), linear-gradient(#f3e5ab, #d4af37 30%, #996515);
+  transform-origin: 0 50%;
+}
+@media (min-width: 64rem) {
+  .capas-paso {
+    width: 100%;
+  }
+  .capas-paso i {
+    height: 16px;
+  }
+  .capas-paso i:not([data-lista]) {
+    background: transparent;
+  }
+}
+
+/* ---------- Cierre ---------- */
+.cierre-impreso {
+  border: 1px solid rgb(212 175 55 / 0.4);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgb(212 175 55 / 0.28), transparent 70%),
+    repeating-radial-gradient(ellipse 70rem 34rem at 50% 130%, transparent 0 16px, rgb(212 175 55 / 0.13) 16px 17px),
+    linear-gradient(#14161c, #0b0c10);
+  box-shadow: inset 0 1px 0 rgb(243 229 171 / 0.4), 0 2px 0 #4c360e, 0 4px 0 #8a6420, 0 50px 70px -40px rgb(212 175 55 / 0.35);
+}
+
+/* ---------- Ventana de cotización ---------- */
+.ventana {
+  width: min(46rem, 100vw - 1.5rem);
+  max-height: min(92dvh, 60rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid rgb(212 175 55 / 0.45);
+  border-radius: 1rem;
+  background: linear-gradient(#14171e, #0b0c10);
+  color: var(--color-cream);
+  box-shadow: inset 0 1px 0 rgb(243 229 171 / 0.35), 0 60px 120px #000;
+}
+.ventana::backdrop {
+  background: rgb(4 5 6 / 0.82);
+  backdrop-filter: blur(6px);
+}
+html:has(.ventana[open]) {
+  overflow: hidden;
+}
+
+/* Ilustración de respaldo y portadas con foto o video. */
+.base-impresion {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background: repeating-linear-gradient(#8a6420 0 2px, #4c360e 2px 4px);
+}
+
+/* =====================================================================
+   MOVIMIENTO (nada de esto se activa con "reducir movimiento")
+   ===================================================================== */
+@keyframes imprimir {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 -0.1em -0.1em);
+  }
+}
+@keyframes avanzar {
+  to {
+    transform: none;
+  }
+}
+@keyframes capa-lista {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes visor-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes ventana-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    clip-path: inset(100% 0 0 0 round 1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 round 1rem);
+  }
+}
+@keyframes laser-linea {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 110vh;
+  }
+}
+@keyframes laser-entra {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 calc(100% - 110vh) 0);
+  }
+}
+@keyframes se-va {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .imprimir {
+    animation: imprimir 2s steps(48) both;
+  }
+  .capa-pla {
+    animation: capa-lista 0.09s both;
+  }
+  .cat:is(:hover, :focus-visible) .pieza path {
+    animation: capa-lista 0.12s calc(var(--n) * 28ms) both;
+  }
+  .giro {
+    animation: spin 0.6s linear infinite;
+  }
+  .visor[open] .visor-foto {
+    animation: visor-entra 0.35s var(--sale);
+  }
+  .ventana[open] {
+    animation: ventana-entra 0.5s var(--sale);
+  }
+  @supports (animation-timeline: view()) {
+    .cabecera::after {
+      animation: avanzar linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* ---------- Cambio de página: un láser recorre la pantalla y deja la página nueva ---------- */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(cabecera),
+::view-transition-group(boton-wa) {
+  animation: none;
+  z-index: 50;
+}
+::view-transition-old(cabecera),
+::view-transition-old(boton-wa) {
+  display: none;
+}
+::view-transition-new(cabecera),
+::view-transition-new(boton-wa) {
+  animation: none;
+}
+::view-transition-group(.laser) {
+  animation: none;
+}
+::view-transition-old(.laser) {
+  animation: se-va 0.16s ease-out both;
+}
+::view-transition-new(.laser) {
+  animation: laser-entra 0.6s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+::view-transition-image-pair(.laser) {
+  background: linear-gradient(#fff3c4 0 3px, rgb(212 175 55 / 0.15) 3px, transparent) no-repeat 0 110vh / 100% 14rem;
+  animation: laser-linea 0.6s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+::view-transition-group(.morfo) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-image-pair(.laser) {
+    background: none;
+  }
+  .lux-tilt {
+    transform: none;
+  }
+}
