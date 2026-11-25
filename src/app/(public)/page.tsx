@@ -38,7 +38,7 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const { settings, siteUrl, logoUrl, categories } = await getPublicContext();
+  const { settings, siteUrl, categories } = await getPublicContext();
   const [works, products, allProducts] = await Promise.all([
     listPublishedWorks({ limit: 6 }),
     listPublishedProducts({ limit: 6 }),
@@ -57,7 +57,6 @@ export default async function HomePage() {
   });
 
   // Datos del negocio para Google (solo información registrada: nada de horarios ni precios inventados).
-  const abs = (u: string | null) => (u ? (u.startsWith("http") ? u : `${siteUrl}${u}`) : undefined);
   const businessLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -65,7 +64,8 @@ export default async function HomePage() {
     slogan: settings.slogan,
     url: siteUrl,
     telephone: `+${settings.whatsapp_number}`,
-    ...(logoUrl ? { logo: abs(logoUrl), image: abs(logoUrl) } : {}),
+    logo: `${siteUrl}/icono-512.png`,
+    image: `${siteUrl}/icono-512.png`,
     ...(settings.city ? { address: { "@type": "PostalAddress", addressLocality: settings.city, addressCountry: "EC" } } : {}),
     ...(settings.about ? { description: settings.about } : {}),
     sameAs: [settings.instagram_url, settings.tiktok_url, settings.facebook_url].filter(Boolean),

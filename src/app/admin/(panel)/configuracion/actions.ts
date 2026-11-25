@@ -4,11 +4,10 @@ import { redirect } from "next/navigation";
 import type { ActionState } from "@/components/admin/ui";
 import { logoutAdmin, requireAdmin } from "@/lib/auth/session";
 import { categoryInputSchema, fieldErrors, formToObject, settingsInputSchema } from "@/lib/domain/validation";
-import { ImageError } from "@/lib/images";
 import { deleteCategory, saveCategory } from "@/lib/services/catalog";
 import { logActivity, UserError } from "@/lib/services/common";
 import { getFiles, signedUploadUrl } from "@/lib/files";
-import { isHeroVideoKey, looksLikeVideo, newHeroVideoKey, removeHeroVideo, setHeroVideo, setLogo, updateSettings } from "@/lib/services/settings";
+import { isHeroVideoKey, looksLikeVideo, newHeroVideoKey, removeHeroVideo, setHeroVideo, updateSettings } from "@/lib/services/settings";
 
 export async function saveSettings(_prev: ActionState, fd: FormData): Promise<ActionState> {
   const admin = await requireAdmin();
@@ -20,28 +19,6 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
     return { ok: true, message: "Configuración guardada. El texto de envíos y los enlaces de Studio aún no se pueden guardar: falta correr el SQL pendiente en Supabase." };
   }
   return { ok: true, message: "Configuración guardada." };
-}
-
-export async function uploadLogo(_prev: ActionState, fd: FormData): Promise<ActionState> {
-  const admin = await requireAdmin();
-  const file = fd.get("logo");
-  if (!(file instanceof File) || !file.size) {
-    console.warn("[logo] rechazado: no se eligió archivo");
-    return { message: "Elige el archivo del logo." };
-  }
-  console.info(`[logo] recibido: tipo=${file.type || "desconocido"} extension=${file.name.split(".").pop()} peso=${Math.round(file.size / 1024)}KB`);
-  try {
-    await setLogo(Buffer.from(await file.arrayBuffer()), admin.email);
-  } catch (e) {
-    if (e instanceof ImageError) {
-      console.warn("[logo] rechazado:", e.message);
-      return { message: e.message };
-    }
-    console.error("[logo]", e);
-    return { message: "No se pudo subir el logo." };
-  }
-  revalidatePath("/", "layout");
-  return { ok: true, message: "Logo subido. Se usa tal cual, sin modificarlo." };
 }
 
 export async function saveCategoryAction(_prev: ActionState, fd: FormData): Promise<ActionState> {

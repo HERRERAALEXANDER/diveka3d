@@ -1,10 +1,9 @@
 "use client";
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import {
   deleteCategoryAction,
   saveCategoryAction,
   saveSettings,
-  uploadLogo,
 } from "@/app/admin/(panel)/configuracion/actions";
 import type { BusinessSettings, Category } from "@/lib/domain/types";
 import { FieldError, FormMessage, SubmitButton, type ActionState } from "./ui";
@@ -52,55 +51,6 @@ export function SettingsForm({ s }: { s: BusinessSettings }) {
         <FieldError state={state} name="shipping_note" />
       </fieldset>
       <SubmitButton>Guardar configuración</SubmitButton>
-    </form>
-  );
-}
-
-export function LogoForm({ logoUrl }: { logoUrl: string | null }) {
-  const [state, action] = useActionState<ActionState, FormData>(uploadLogo, {});
-  const [preview, setPreview] = useState<string | null>(null);
-  const [name, setName] = useState<string | null>(null);
-  const [warn, setWarn] = useState<string | null>(null);
-  const shown = preview ?? logoUrl;
-  return (
-    <form action={action} className="card space-y-4 border-gold/40 p-5" id="logo">
-      <h2 className="font-display text-2xl">Logo oficial</h2>
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-        <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-xl border border-dashed border-gold/60 bg-[#1f1e1b] p-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {shown ? <img src={shown} alt="Vista previa del logo" className="max-h-full max-w-full object-contain" /> : <span className="text-sm text-muted">Sin logo</span>}
-        </div>
-        <div className="space-y-3">
-          <p className="text-sm text-cream/85">
-            Sube el archivo ORIGINAL de tu logo. Ideal: <strong>PNG con fondo transparente</strong> (también JPG o WebP, hasta 3 MB). Se guarda sin ningún cambio.
-          </p>
-          <label className="btn-gold cursor-pointer">
-            1. Elegir archivo del logo
-            <input
-              name="logo"
-              type="file"
-              accept="image/png,image/jpeg,image/webp,.svg"
-              className="sr-only"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                setWarn(null);
-                if (!f) return;
-                setName(`${f.name} (${(f.size / 1024 / 1024).toFixed(1)} MB)`);
-                if (!/^image\/(png|jpeg|webp)$/.test(f.type)) {
-                  setWarn("Este archivo no es PNG, JPG ni WebP. Si tu logo es de Inkscape (.svg), expórtalo como PNG: Archivo → Exportar → PNG.");
-                } else if (f.size > 3 * 1024 * 1024) {
-                  setWarn("El archivo pesa más de 3 MB. Expórtalo de nuevo como PNG de unos 1000 píxeles de ancho.");
-                }
-                setPreview(URL.createObjectURL(f));
-              }}
-            />
-          </label>
-          {name && <p className="text-sm">Elegiste: <strong className="text-gold-soft">{name}</strong></p>}
-          {warn && <p className="field-error" role="alert">{warn}</p>}
-        </div>
-      </div>
-      <FormMessage state={state} />
-      <SubmitButton className="btn-outline" pendingText="Subiendo…">2. Subir logo</SubmitButton>
     </form>
   );
 }

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     description: "Productos y trabajos personalizados con impresión 3D.",
   },
   // Mientras no se autorice la publicación, los buscadores no deben mostrar la web.
-  icons: { apple: [{ url: "/app-icon/180", sizes: "180x180", type: "image/png" }] },
+  icons: { apple: [{ url: "/icono-180.png", sizes: "180x180", type: "image/png" }] },
   appleWebApp: { capable: true, title: "DIVEKA 3D", statusBarStyle: "black-translucent" },
   robots: indexing ? { index: true, follow: true } : { index: false, follow: false },
 };

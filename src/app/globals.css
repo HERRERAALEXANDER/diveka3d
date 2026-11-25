@@ -645,22 +645,6 @@ body:has(> .tienda) {
     color: var(--accent-gold-soft);
   }
 }
-.marca {
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 1.35rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: #ffffff;
-}
-.marca small {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--accent-gold-soft);
-}
 /* Documentos legales. */
 .legal :is(p, li) {
   color: var(--text-primary);

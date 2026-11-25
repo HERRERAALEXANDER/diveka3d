@@ -33,7 +33,7 @@ const LEGAL = [
 ];
 
 export default async function PublicLayout({ children, modal }: { children: React.ReactNode; modal: React.ReactNode }) {
-  const { settings, logoUrl, logoBox, isLocal } = await getPublicContext();
+  const { settings, isLocal } = await getPublicContext();
   const wa = whatsappLink(settings.whatsapp_number, GENERAL_WHATSAPP_MESSAGE);
   return (
     <Movimiento>
@@ -48,9 +48,14 @@ export default async function PublicLayout({ children, modal }: { children: Reac
       )}
       <header className="cabecera sticky top-0 z-40 border-b border-line bg-ink pt-[env(safe-area-inset-top)]" style={{ viewTransitionName: "cabecera" }}>
         <div className="container-page relative flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
-          <Link href="/" aria-label="DIVEKA Impresiones 3D, ir al inicio" translate="no" className="shrink-0">
-            <Logo url={logoUrl} box={logoBox} />
-          </Link>
+          {/* Centrado sobre la frase de la portada (mismo ancho), sin empujar el menú. */}
+          <div className="w-0 md:w-auto xl:w-0">
+            <div className="pointer-events-none flex w-[min(100vw-2rem,21rem)] justify-center sm:w-[24.5rem] md:w-auto xl:w-[24.5rem]">
+              <Link href="/" aria-label="DIVEKA Impresiones 3D, ir al inicio" translate="no" className="pointer-events-auto shrink-0">
+                <Logo className="h-11 sm:h-[3.75rem]" />
+              </Link>
+            </div>
+          </div>
           <nav className="hidden items-center lg:gap-1 md:flex" aria-label="Menú principal">
             <NavLinks links={LINKS.filter((l) => l.href !== "/personaliza")} />
             <Link href="/personaliza" className="btn-gold btn-sm mt-1 ml-3 min-h-11 px-5 text-sm">Personaliza tu idea</Link>
@@ -66,8 +71,7 @@ export default async function PublicLayout({ children, modal }: { children: Reac
       <footer className="pie franja pb-24 sm:pb-0">
         <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <Logo url={logoUrl} box={logoBox} size="lg" />
-            {logoUrl && <p className="marca text-2xl" translate="no">DIVEKA<small>Impresiones 3D</small></p>}
+            <Logo variante="completo" className="h-40" />
             <p className="sello text-sm">{settings.slogan}</p>
             {settings.about && <p className="text-sm text-cream">{settings.about}</p>}
           </div>

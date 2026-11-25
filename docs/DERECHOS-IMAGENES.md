@@ -16,3 +16,6 @@ Un programa no puede probar quién es el dueño de una imagen. Esto es lo que se
 1. Logo: guarda la factura, el chat o un escrito donde quien lo hizo te cede los derechos. Si lo hiciste con IA, guarda la cuenta, la fecha y los términos del servicio.
 2. Fotos nuevas: que sean tuyas, del producto real, y con permiso si aparecen personas, marcas o eventos.
 3. Fotos de pedidos de clientes: pide permiso por escrito antes de publicarlas.
+
+## Logo dorado (25-11-2026)
+Archivos en `src/assets/marca` (horizontal, completo y D sola) e iconos en `public/`. La D y "DIVEKA" salen del archivo que entregó el dueño ("Logotipo dorado DIVEKA 3D.png"); "IMPRESIONES 3D" se compuso con la letra Cinzel (licencia libre OFL). Pendiente del dueño: confirmar que la herramienta que lo generó permite uso comercial y que no se parece a otra marca.

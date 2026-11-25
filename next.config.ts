@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [".data/**", ".env*", "docs/**", "graphify-out/**", "tests/**", "supabase/**", "scripts/**", ".claude/**", ".playwright-mcp/**", "*.tsbuildinfo"],
   },
+  outputFileTracingIncludes: { "/*": ["src/assets/marca/*.webp"] },
   // El indicador de desarrollo tapaba el botón de WhatsApp en celular. Los errores se siguen mostrando.
   devIndicators: false,
   experimental: {

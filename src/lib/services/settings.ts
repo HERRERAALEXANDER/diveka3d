@@ -1,7 +1,6 @@
 import "server-only";
 import type { BusinessSettings } from "@/lib/domain/types";
 import { getFiles } from "@/lib/files";
-import { validateLogo } from "@/lib/images";
 import { getStore } from "@/lib/store";
 import { MissingColumnError } from "@/lib/store/types";
 import { logActivity, newId, nowISO, UserError } from "./common";
@@ -19,7 +18,6 @@ export const DEFAULT_SETTINGS: BusinessSettings = {
   city: null,
   about: null,
   response_note: null,
-  logo_path: null,
   hero_video_path: null,
   shipping_note: "Realizamos envíos a Quito y a todo el Ecuador",
   shipping_confirmed: false,
@@ -53,17 +51,6 @@ export async function updateSettings(patch: Partial<BusinessSettings>, actor: st
   return saved;
 }
 
-/** Guarda el logo ORIGINAL sin modificarlo. */
-export async function setLogo(data: Buffer, actor: string) {
-  const { ext, contentType } = await validateLogo(data);
-  const settings = await getSettings();
-  const key = `brand/logo-${newId().slice(0, 8)}.${ext}`;
-  await getFiles().put("public-media", key, data, contentType);
-  if (settings.logo_path) await getFiles().remove("public-media", [settings.logo_path]);
-  await updateSettings({ logo_path: key }, actor);
-  await logActivity(actor, "logo.subir", "business_settings", null, "Subió el logo oficial");
-  return key;
-}
 
 /* ---------- Video de portada ---------- */
 export const VIDEO_MAX_BYTES = 20 * 1024 * 1024;

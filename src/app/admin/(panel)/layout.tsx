@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { Logo } from "@/components/Logo";
-import { publicUrl } from "@/lib/files";
-import { getLogoBox } from "@/lib/logo-box";
-import { getSettings } from "@/lib/services/settings";
 import { requireAdmin } from "@/lib/auth/session";
 import { env } from "@/lib/env";
 import { getStore } from "@/lib/store";
@@ -15,19 +12,14 @@ export const dynamic = "force-dynamic";
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin(); // segunda barrera: cada página privada verifica al administrador
-  const store = getStore();
-  const settings = await getSettings();
-  const [newQuotes, logoBox] = await Promise.all([
-    store.count("quotes", { status: "nueva" }),
-    getLogoBox(settings.logo_path),
-  ]);
+  const newQuotes = await getStore().count("quotes", { status: "nueva" });
   return (
     <div className="admin-shell">
       <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" aria-hidden />
         <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
           <Link href="/admin" className="flex items-center gap-3" aria-label="Panel de DIVEKA, ir al resumen">
-            <Logo url={publicUrl(settings.logo_path)} box={logoBox} size="sm" />
+            <Logo variante="emblema" className="h-11" />
             <span className="rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 text-xs font-semibold tracking-wider text-gold-soft uppercase">Panel</span>
           </Link>
           <div className="flex items-center gap-2">

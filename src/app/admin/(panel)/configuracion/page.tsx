@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/auth/session";
 import { HeroVideoForm } from "@/components/admin/HeroVideoForm";
-import { CategoriesForm, LogoForm, SettingsForm } from "@/components/admin/SettingsForms";
+import { CategoriesForm, SettingsForm } from "@/components/admin/SettingsForms";
 import { env } from "@/lib/env";
 import { publicUrl } from "@/lib/files";
 import { listCategories } from "@/lib/services/catalog";
@@ -14,7 +14,6 @@ export default async function SettingsPage() {
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl">Configuración</h1>
-      <LogoForm logoUrl={publicUrl(settings.logo_path)} />
       <HeroVideoForm videoUrl={publicUrl(settings.hero_video_path)} />
       <div className="grid gap-6 xl:grid-cols-2">
         <SettingsForm s={settings} />

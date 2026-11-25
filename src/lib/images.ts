@@ -46,19 +46,3 @@ export async function processImage(
     .toBuffer();
   return { lg, sm, width: info.width, height: info.height };
 }
-
-/** El logo se guarda SIN modificar: solo se comprueba que sea una imagen real y su peso. */
-export async function validateLogo(input: Buffer) {
-  if (input.length > 3 * 1024 * 1024) throw new ImageError("El logo pesa más de 3 MB.");
-  let meta: Metadata;
-  try {
-    meta = await sharp(input).metadata();
-  } catch {
-    throw new ImageError("El archivo no es una imagen válida.");
-  }
-  if (!meta.format || !ALLOWED_FORMATS.includes(meta.format)) {
-    throw new ImageError("El logo debe ser PNG, JPG o WebP (ideal: PNG con fondo transparente).");
-  }
-  const ext = meta.format === "jpeg" ? "jpg" : meta.format;
-  return { ext, contentType: `image/${meta.format}` };
-}

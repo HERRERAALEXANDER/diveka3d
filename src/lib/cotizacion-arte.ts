@@ -30,11 +30,11 @@ export async function arte(logo: Buffer | null) {
   const [cabecera, pie, oro] = await (cache ??= fijos());
   if (!logo) return { cabecera, pie, oro, logo: null, marca: null };
   try {
-    // Se aclara igual que en la web (Logo.tsx): sobre negro, el original se ve apagado. El archivo no cambia.
-    const claro = await sharp(logo).modulate({ brightness: 1.5, saturation: 0.9 }).png().toBuffer();
-    const base = await sharp(logo).linear(0.6, 95).png().toBuffer();
+    // 520 px bastan para imprimir y mantienen liviano el PDF.
+    const chico = await sharp(logo).resize({ width: 520, withoutEnlargement: true }).png().toBuffer();
+    const base = await sharp(chico).linear(0.6, 95).png().toBuffer();
     const marca = await sharp(base).recomb(DORAR).png().toBuffer();
-    return { cabecera, pie, oro, logo: claro, marca };
+    return { cabecera, pie, oro, logo: chico, marca };
   } catch (e) {
     console.error("[cotización] logo no disponible", e); // un logo dañado no debe impedir cotizar
     return { cabecera, pie, oro, logo: null, marca: null };

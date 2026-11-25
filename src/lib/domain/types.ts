@@ -46,7 +46,6 @@ export interface BusinessSettings {
   city: string | null;
   about: string | null;
   response_note: string | null;
-  logo_path: string | null;
   hero_video_path?: string | null;
   /** Texto de cobertura de envíos (solo se usa en publicidades si shipping_confirmed = true). */
   shipping_note?: string | null;
