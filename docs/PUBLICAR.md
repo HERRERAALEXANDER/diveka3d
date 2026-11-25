@@ -33,7 +33,7 @@ Empezar GRATIS en **Netlify (plan Free)** y, si hay acogida, pasar a **Vercel Pr
 - Corregido: el paquete del servidor incluía `.data` y `docs`; ahora no (`outputFileTracingExcludes`).
 - Corregido: cada página del panel verifica al administrador (`tests/panel.test.ts`).
 - NO publicar compilando desde Windows: la librería de fotos (sharp) quedaría para Windows. Publicar conectando un repositorio PRIVADO para que compile Netlify.
-- Variables a copiar en Netlify (valores desde `.env.local`): DATA_BACKEND, NEXT_PUBLIC_SITE_URL (la dirección final), SITE_INDEXING=false, SESSION_SECRET, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, QUOTE_NOTIFY_WHATSAPP, TELEGRAM_BOT_TOKEN (el NUEVO), TELEGRAM_CHAT_ID.
+- Variables a copiar en Netlify (valores desde `.env.local`): DATA_BACKEND, NEXT_PUBLIC_SITE_URL (la dirección final), SITE_INDEXING=false, SESSION_SECRET, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN (el NUEVO), TELEGRAM_CHAT_ID.
 - En Supabase → Authentication → URL Configuration: poner la dirección final.
 
 ### Bloqueos antes de abrir al público

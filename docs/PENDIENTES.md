@@ -12,7 +12,7 @@
 ## Lo técnico que falta
 - ✅ **Supabase conectado y verificado** (22-11-2026): tablas, permisos, RLS, cajón privado de fotos, cotización real con foto e ingreso del administrador.
 - Borrar las cotizaciones de prueba COT-NX7756 y COT-8UUJFV antes de publicar.
-- Avisos de cotización: hoy el cliente los envía con un toque a QUOTE_NOTIFY_WHATSAPP (0988781088, en .env.local). Aviso 100 % automático: requiere WhatsApp Business API (pago) o una alternativa gratuita (Telegram o correo) — pendiente de decisión.
+- Avisos de cotización: hoy el cliente los envía con un toque al WhatsApp del negocio (Panel → Configuración). Aviso 100 % automático: requiere WhatsApp Business API (pago) o una alternativa gratuita (Telegram o correo) — pendiente de decisión.
 - **Correr en Supabase** (SQL Editor) las migraciones `20261122000003_video_portada.sql` y `20261122000004_studio_disenos.sql` (video de portada, envíos y biblioteca de Studio 2.0).
 - Confirmar en Configuración si el texto "Realizamos envíos a Quito y a todo el Ecuador" es correcto (hasta entonces no aparece en publicidades).
 - Publicación en Internet (ver `PUBLICAR.md`).

@@ -28,11 +28,6 @@ export const env = {
   get adminPasswordHash() {
     return process.env.ADMIN_PASSWORD_HASH || "";
   },
-  /** WhatsApp que recibe los avisos de nuevas cotizaciones (formato 593…); si está vacío se usa el del negocio. */
-  get quoteNotifyWhatsapp() {
-    const v = (process.env.QUOTE_NOTIFY_WHATSAPP || "").replace(/\D/g, "");
-    return /^593\d{9}$/.test(v) ? v : "";
-  },
   get supabaseUrl() {
     return process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   },

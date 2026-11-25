@@ -1,7 +1,6 @@
 import { Protegido } from "@/components/public/Protegido";
 import { QuoteForm } from "@/components/public/QuoteForm";
 import { todayISO } from "@/lib/domain/validation";
-import { env } from "@/lib/env";
 import { issueFormToken } from "@/lib/form-token";
 import { GENERAL_WHATSAPP_MESSAGE, whatsappLink } from "@/lib/links";
 import { getPublicContext } from "@/lib/public-context";
@@ -30,7 +29,7 @@ export async function QuoteBlock({ producto, trabajo }: { producto?: string; tra
       token={issueFormToken()}
       productTypes={["Otro", ...categories.map((c) => c.name)]}
       defaults={defaults}
-      notifyNumber={env.quoteNotifyWhatsapp || settings.whatsapp_number}
+      notifyNumber={settings.whatsapp_number}
       today={todayISO()}
     />
     </Protegido>
