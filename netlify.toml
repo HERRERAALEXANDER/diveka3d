@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# La dirección vieja lleva a la nueva, a la misma página: los enlaces y PDF ya enviados siguen sirviendo.
+[[redirects]]
+  from = "https://tienda-diveka3d.netlify.app/*"
+  to = "https://diveka3d.com/:splat"
+  status = 301
+  force = true

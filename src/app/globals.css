@@ -1163,3 +1163,38 @@ html:has(.ventana[open]) {
     transform: none;
   }
 }
+
+/* El plan gratis de Netlify pone su sello (#nl-badge-frame: 197 x 64 px, abajo a la derecha) y tapaba WhatsApp.
+   Mientras el sello exista, WhatsApp se pone a su izquierda en la misma línea; si se apaga, todo vuelve solo a su lugar. */
+@media (max-width: 39.99rem) {
+  html:has(#nl-badge-frame) .flotante-wa {
+    right: 205px;
+    border-top: 0;
+    background: transparent;
+    padding: 0 0 max(0.6rem, env(safe-area-inset-bottom)) 1rem;
+  }
+  html:has(#nl-badge-frame) .flotante-wa .btn {
+    min-height: 3.25rem;
+  }
+  html:has(#nl-badge-frame) .wa-largo {
+    display: none;
+  }
+  html:has(#nl-badge-frame) .wa-corto {
+    display: inline;
+  }
+}
+/* En celulares muy angostos solo cabe el ícono. */
+@media (max-width: 22.4rem) {
+  html:has(#nl-badge-frame) .wa-corto {
+    display: none;
+  }
+}
+@media (min-width: 40rem) {
+  html:has(#nl-badge-frame) .flotante-wa {
+    right: calc(197px + 1.5rem);
+    bottom: 0.6rem;
+  }
+  html:has(#nl-badge-frame) .pie {
+    padding-bottom: 4.5rem;
+  }
+}

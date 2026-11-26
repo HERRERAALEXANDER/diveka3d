@@ -141,17 +141,19 @@ export default async function PublicLayout({ children, modal }: { children: Reac
       </footer>
 
       {/* Botón FIJO de cotización: visible en todo momento (barra abajo en celular, botón flotante en computadora). */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:border-0 sm:bg-transparent sm:p-0" style={{ viewTransitionName: "boton-wa" }}>
+      <div className="flotante-wa fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ink px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:border-0 sm:bg-transparent sm:p-0" style={{ viewTransitionName: "boton-wa" }}>
         <a
           href={wa}
           target="_blank"
           rel="noopener noreferrer"
           data-track="whatsapp_click"
+          aria-label="Solicitar cotización por WhatsApp"
           className="btn btn-wa group w-full sm:w-auto sm:gap-0 sm:px-4"
         >
           <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6" />
           {/* En computadora se abre al pasar el cursor o con el teclado, para no tapar precios ni textos. */}
-          <span className="sm:max-w-0 sm:overflow-hidden sm:opacity-0 sm:transition-[max-width,opacity] sm:duration-300 sm:group-hover:max-w-80 sm:group-hover:pl-2 sm:group-hover:opacity-100 sm:group-focus-visible:max-w-80 sm:group-focus-visible:pl-2 sm:group-focus-visible:opacity-100">Solicitar cotización por WhatsApp</span>
+          <span className="wa-corto hidden">WhatsApp</span>
+          <span className="wa-largo sm:max-w-0 sm:overflow-hidden sm:opacity-0 sm:transition-[max-width,opacity] sm:duration-300 sm:group-hover:max-w-80 sm:group-hover:pl-2 sm:group-hover:opacity-100 sm:group-focus-visible:max-w-80 sm:group-focus-visible:pl-2 sm:group-focus-visible:opacity-100">Solicitar cotización por WhatsApp</span>
         </a>
       </div>
       <Protegido nombre="selección" respaldo={null}><SelectionBar /></Protegido>
